@@ -1,0 +1,5 @@
+
+altitud_srtm: 343 filas, 343 códigos, 0 duplicados
+  elev_media_m: nulos=0 min=141.52 media=2480.4 max=4602 ceros=0 negativos=0
+  elev_de_m: nulos=0 min=4.0196 media=292.3 max=1388.9 ceros=0 negativos=0
+  pct_sobre_3000: nulos=0 min=0 media=48.227 max=100 ceros=112 negativos=0
