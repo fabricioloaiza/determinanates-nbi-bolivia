@@ -1,0 +1,26 @@
+
+viirs_2023: 343 filas, 343 códigos, 0 duplicados
+  viirs_avg_rad_max: nulos=0 min=0.40385 media=1.2946 max=35.72 ceros=0 negativos=0
+  viirs_media_anual: nulos=0 min=0.19307 media=0.83277 max=28.292 ceros=0 negativos=0
+  viirs_max_mensual_zonal: nulos=0 min=0.32039 media=1.056 max=32.343 ceros=0 negativos=0
+  viirs_anual_masked: nulos=0 min=0 media=0.57618 max=30.478 ceros=2 negativos=0
+  viirs_cf_cvg_suma: nulos=0 min=60.98 media=109.14 max=166.35 ceros=0 negativos=0
+
+sentinel2_2023_e010: 343 filas, 343 códigos, 0 duplicados
+  ndvi: nulos=0 min=0.06433 media=0.33777 max=0.69569 ceros=0 negativos=0
+  mndwi: nulos=0 min=-0.49754 media=-0.34384 max=-0.12817 ceros=0 negativos=343
+  obs_validas: nulos=0 min=8.5157 media=51.262 max=166.83 ceros=0 negativos=0
+  n_imagenes: nulos=0 min=11 media=145.93 max=805 ceros=0 negativos=0
+  n_escenas: nulos=0 min=11 media=145.93 max=805 ceros=0 negativos=0
+
+modis_2023: 343 filas, 343 códigos, 0 duplicados
+  modis_auo: nulos=0 min=0 media=0.010568 max=0.63249 ceros=112 negativos=0
+  modis_urbano_m2: nulos=0 min=0 media=6.3982e+06 max=2.4116e+08 ceros=112 negativos=0
+  modis_valido_m2: nulos=0 min=1.2896e+07 media=3.1158e+09 max=7.0954e+10 ceros=0 negativos=0
+
+construido_2023: 343 filas, 343 códigos, 0 duplicados
+  wc_pct: nulos=0 min=0.00078398 media=0.97339 max=39.337 ceros=0 negativos=0
+  dw_pct: nulos=0 min=0.0054298 media=1.9702 max=74.25 ceros=0 negativos=0
+  dw_obs_media: nulos=0 min=3.2553 media=26.02 max=95.645 ceros=0 negativos=0
+  wc_valido_m2: nulos=0 min=1.2918e+07 media=3.116e+09 max=7.0954e+10 ceros=0 negativos=0
+  dw_valido_m2: nulos=0 min=1.2918e+07 media=3.0947e+09 max=7.0954e+10 ceros=0 negativos=0

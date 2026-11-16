@@ -1,0 +1,9 @@
+earthengine-api>=1.7
+geopandas>=1.0
+pandas
+numpy
+shapely
+openpyxl
+scipy
+statsmodels
+libpysal

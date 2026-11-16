@@ -1,0 +1,344 @@
+codigo_ine,nombre_dep,nombre_prov,nombre_mun,ine_departamento,ine_provincia,ine_municipio,poblacion_referencia_2024,nbi_2024
+010101,Chuquisaca,Oropeza,Sucre,CHUQUISACA,Oropeza,Sucre,286321,16.1762497336905
+010102,Chuquisaca,Oropeza,Yotala,CHUQUISACA,Oropeza,Yotala,8800,33.4886363636364
+010103,Chuquisaca,Oropeza,Poroma,CHUQUISACA,Oropeza,Poroma,13057,88.1979015087692
+010201,Chuquisaca,Azurduy,Azurduy,CHUQUISACA,Azurduy,Azurduy,7469,71.6963448922212
+010202,Chuquisaca,Azurduy,Tarvita,CHUQUISACA,Azurduy,Tarvita,16206,69.7210909539677
+010301,Chuquisaca,Zudáñez,Zudáñez,CHUQUISACA,Zudáñez,Zudáñez,13250,59.5622641509434
+010302,Chuquisaca,Zudáñez,Presto,CHUQUISACA,Zudáñez,Presto,12064,69.4462864721485
+010303,Chuquisaca,Zudáñez,Mojocoya,CHUQUISACA,Zudáñez,Mojocoya,8934,54.0631296171928
+010304,Chuquisaca,Zudáñez,Icla,CHUQUISACA,Zudáñez,Icla,8832,61.2092391304348
+010401,Chuquisaca,Tomina,Padilla,CHUQUISACA,Tomina,Padilla,8931,49.5017355279364
+010402,Chuquisaca,Tomina,Tomina,CHUQUISACA,Tomina,Tomina,8336,55.9141074856046
+010403,Chuquisaca,Tomina,Sopachuy,CHUQUISACA,Tomina,Sopachuy,6742,64.8323939483833
+010404,Chuquisaca,Tomina,Alcalá,CHUQUISACA,Tomina,Alcalá,3649,41.8470813921622
+010405,Chuquisaca,Tomina,El Villar,CHUQUISACA,Tomina,El Villar,5601,62.0246384574183
+010501,Chuquisaca,Hernando Siles,Monteagudo,CHUQUISACA,Hernando Siles,Monteagudo,23551,35.9984714024882
+010502,Chuquisaca,Hernando Siles,Huacareta,CHUQUISACA,Hernando Siles,Huacareta,6626,53.8635677633565
+010601,Chuquisaca,Yamparáez,Tarabuco,CHUQUISACA,Yamparáez,Tarabuco,12660,61.4533965244866
+010602,Chuquisaca,Yamparáez,Yamparáez,CHUQUISACA,Yamparáez,Yamparáez,8013,56.5705728191689
+010701,Chuquisaca,Nor Cinti,Camargo,CHUQUISACA,Nor Cinti,Camargo,13966,44.1858799942718
+010702,Chuquisaca,Nor Cinti,San Lucas,CHUQUISACA,Nor Cinti,San Lucas,25783,65.4501027809021
+010703,Chuquisaca,Nor Cinti,Incahuasi,CHUQUISACA,Nor Cinti,Incahuasi,15632,73.0808597748209
+010704,Chuquisaca,Nor Cinti,Villa Charcas,CHUQUISACA,Nor Cinti,Villa Charcas,13896,67.4870466321243
+010801,Chuquisaca,Belisario Boeto,Villa Serrano,CHUQUISACA,Belisario Boeto,Villa Serrano,8882,47.2190947984688
+010901,Chuquisaca,Sud Cinti,Villa Abecia,CHUQUISACA,Sud Cinti,Villa Abecia,5198,49.0573297422085
+010902,Chuquisaca,Sud Cinti,Culpina,CHUQUISACA,Sud Cinti,Culpina,14508,65.6878963330576
+010903,Chuquisaca,Sud Cinti,Las Carreras,CHUQUISACA,Sud Cinti,Las Carreras,4933,52.240016217312
+011001,Chuquisaca,Luis Calvo,Villa Vaca Guzmán,CHUQUISACA,Luis Calvo,Villa Vaca Guzmán,10516,49.5530620007607
+011002,Chuquisaca,Luis Calvo,Huacaya (Autonomía Guaraní Chaqueño de Huacaya),CHUQUISACA,Luis Calvo,Huacaya (Autonomía Guaraní Chaqueño de Huacaya),2504,45.4472843450479
+011003,Chuquisaca,Luis Calvo,Macharetí,CHUQUISACA,Luis Calvo,Macharetí,6308,47.6537729866836
+020101,La Paz,Murillo,Nuestra Señora de La Paz,LA PAZ,Murillo,Nuestra Señora de La Paz,723535,7.23655386401487
+020102,La Paz,Murillo,Palca,LA PAZ,Murillo,Palca,20926,65.3110962439071
+020103,La Paz,Murillo,Mecapaca,LA PAZ,Murillo,Mecapaca,19966,42.1466493038165
+020104,La Paz,Murillo,Achocalla,LA PAZ,Murillo,Achocalla,43859,43.2408399644315
+020105,La Paz,Murillo,El Alto,LA PAZ,Murillo,El Alto,870023,16.8688643863438
+020201,La Paz,Omasuyos,Achacachi,LA PAZ,Omasuyos,Achacachi,45150,45.4883720930233
+020202,La Paz,Omasuyos,Villa Ancoraimes,LA PAZ,Omasuyos,Villa Ancoraimes,16159,71.0935082616498
+020203,La Paz,Omasuyos,Huarina,LA PAZ,Omasuyos,Huarina,8313,46.6618549260195
+020204,La Paz,Omasuyos,Santiago de Huata,LA PAZ,Omasuyos,Santiago de Huata,8841,45.0853975794593
+020205,La Paz,Omasuyos,Huatajata,LA PAZ,Omasuyos,Huatajata,4811,20.307628351694
+020206,La Paz,Omasuyos,Chua Cocani,LA PAZ,Omasuyos,Chua Cocani,6754,41.1015694403317
+020301,La Paz,Pacajes,Corocoro,LA PAZ,Pacajes,Corocoro,12701,67.6167230926699
+020302,La Paz,Pacajes,Caquiaviri,LA PAZ,Pacajes,Caquiaviri,14862,75.1648499529
+020303,La Paz,Pacajes,Calacoto,LA PAZ,Pacajes,Calacoto,11655,81.021021021021
+020304,La Paz,Pacajes,Comanche,LA PAZ,Pacajes,Comanche,5113,72.7166047330334
+020305,La Paz,Pacajes,Charaña,LA PAZ,Pacajes,Charaña,3890,69.1773778920308
+020306,La Paz,Pacajes,Waldo Ballivián,LA PAZ,Pacajes,Waldo Ballivián,5720,55.8916083916084
+020307,La Paz,Pacajes,Nazacara de Pacajes,LA PAZ,Pacajes,Nazacara de Pacajes,3885,73.7194337194337
+020308,La Paz,Pacajes,Santiago de Callapa,LA PAZ,Pacajes,Santiago de Callapa,7469,89.8246083813094
+020401,La Paz,Camacho,Puerto Acosta,LA PAZ,Camacho,Puerto Acosta,13540,76.1004431314623
+020402,La Paz,Camacho,Mocomoco,LA PAZ,Camacho,Mocomoco,16608,76.9930154142582
+020403,La Paz,Camacho,Puerto Mayor de Carabuco,LA PAZ,Camacho,Puerto Mayor de Carabuco,16275,68.9339477726574
+020404,La Paz,Camacho,Humanata,LA PAZ,Camacho,Humanata,5454,86.0836083608361
+020405,La Paz,Camacho,Escoma,LA PAZ,Camacho,Escoma,8480,68.5141509433962
+020501,La Paz,Muñecas,Chuma,LA PAZ,Muñecas,Chuma,16988,70.1907228631975
+020502,La Paz,Muñecas,Ayata,LA PAZ,Muñecas,Ayata,8571,76.0354684400887
+020503,La Paz,Muñecas,Aucapata,LA PAZ,Muñecas,Aucapata,6176,69.0900259067357
+020601,La Paz,Larecaja,Sorata,LA PAZ,Larecaja,Sorata,28732,61.2104970068217
+020602,La Paz,Larecaja,Guanay,LA PAZ,Larecaja,Guanay,15660,38.0715197956577
+020603,La Paz,Larecaja,Tacacoma,LA PAZ,Larecaja,Tacacoma,9204,62.1468926553672
+020604,La Paz,Larecaja,Quiabaya,LA PAZ,Larecaja,Quiabaya,4026,77.7943368107303
+020605,La Paz,Larecaja,Combaya,LA PAZ,Larecaja,Combaya,3285,62.8919330289193
+020606,La Paz,Larecaja,Tipuani,LA PAZ,Larecaja,Tipuani,7401,35.1438994730442
+020607,La Paz,Larecaja,Mapiri,LA PAZ,Larecaja,Mapiri,19516,36.0678417708547
+020608,La Paz,Larecaja,Teoponte,LA PAZ,Larecaja,Teoponte,12561,56.7391131279357
+020701,La Paz,Franz Tamayo,Apolo,LA PAZ,Franz Tamayo,Apolo,17836,66.7694550347612
+020702,La Paz,Franz Tamayo,Pelechuco,LA PAZ,Franz Tamayo,Pelechuco,8139,56.1002580169554
+020801,La Paz,Ingavi,Viacha,LA PAZ,Ingavi,Viacha,109291,27.5036370789909
+020802,La Paz,Ingavi,Puerto Mayor de Guaqui,LA PAZ,Ingavi,Puerto Mayor de Guaqui,7939,44.5899987403955
+020803,La Paz,Ingavi,Tiahuanacu,LA PAZ,Ingavi,Tiahuanacu,13226,58.1884167548768
+020804,La Paz,Ingavi,Desaguadero,LA PAZ,Ingavi,Desaguadero,7662,35.304098146698
+020805,La Paz,Ingavi,La (Marka) San Andrés de Machaca,LA PAZ,Ingavi,La (Marka) San Andrés de Machaca,7576,74.7360084477297
+020806,La Paz,Ingavi,Jesús de Machaka,LA PAZ,Ingavi,Jesús de Machaka,16499,60.8339899387842
+020807,La Paz,Ingavi,Taraco,LA PAZ,Ingavi,Taraco,7257,59.1842359101557
+020901,La Paz,Loayza,Luribay,LA PAZ,Loayza,Luribay,10190,54.0137389597645
+020902,La Paz,Loayza,Sapahaqui,LA PAZ,Loayza,Sapahaqui,15911,70.2532838916473
+020903,La Paz,Loayza,Yaco,LA PAZ,Loayza,Yaco,11865,72.7770754319427
+020904,La Paz,Loayza,Malla,LA PAZ,Loayza,Malla,5079,70.5256940342587
+020905,La Paz,Loayza,Cairoma,LA PAZ,Loayza,Cairoma,13213,61.257852115341
+021001,La Paz,Inquisivi,Inquisivi,LA PAZ,Inquisivi,Inquisivi,18099,79.8276147853473
+021002,La Paz,Inquisivi,Quime,LA PAZ,Inquisivi,Quime,9831,41.2267317668599
+021003,La Paz,Inquisivi,Cajuata,LA PAZ,Inquisivi,Cajuata,15110,45.0496360026473
+021004,La Paz,Inquisivi,Colquiri,LA PAZ,Inquisivi,Colquiri,22244,63.4822873583888
+021005,La Paz,Inquisivi,Ichoca,LA PAZ,Inquisivi,Ichoca,9264,81.4766839378238
+021006,La Paz,Inquisivi,Villa Libertad Licoma,LA PAZ,Inquisivi,Villa Libertad Licoma,7707,48.4624367458155
+021101,La Paz,Sur Yungas,Chulumani,LA PAZ,Sur Yungas,Chulumani,17711,37.0730054768223
+021102,La Paz,Sur Yungas,Irupana,LA PAZ,Sur Yungas,Irupana,21451,54.7666775441704
+021103,La Paz,Sur Yungas,Yanacachi,LA PAZ,Sur Yungas,Yanacachi,7273,34.0162243915853
+021104,La Paz,Sur Yungas,Palos Blancos,LA PAZ,Sur Yungas,Palos Blancos,26124,54.9150206706477
+021105,La Paz,Sur Yungas,La Asunta,LA PAZ,Sur Yungas,La Asunta,44020,62.8850522489777
+021201,La Paz,Los Andes,Pucarani,LA PAZ,Los Andes,Pucarani,47511,56.0985876954811
+021202,La Paz,Los Andes,Laja,LA PAZ,Los Andes,Laja,37556,57.8309724145276
+021203,La Paz,Los Andes,Batallas,LA PAZ,Los Andes,Batallas,19844,50.3275549284418
+021204,La Paz,Los Andes,Puerto Pérez,LA PAZ,Los Andes,Puerto Pérez,7515,67.4916833000665
+021301,La Paz,Aroma,Sicasica,LA PAZ,Aroma,Sicasica,32410,58.9694538722616
+021302,La Paz,Aroma,Umala,LA PAZ,Aroma,Umala,8460,60.5437352245863
+021303,La Paz,Aroma,Ayo Ayo,LA PAZ,Aroma,Ayo Ayo,10845,69.0825265099124
+021304,La Paz,Aroma,Calamarca,LA PAZ,Aroma,Calamarca,14637,53.9659766345563
+021305,La Paz,Aroma,Patacamaya,LA PAZ,Aroma,Patacamaya,23780,45.677039529016
+021306,La Paz,Aroma,Colquencha,LA PAZ,Aroma,Colquencha,11894,42.8703548007399
+021307,La Paz,Aroma,Collana,LA PAZ,Aroma,Collana,5297,39.0787238059279
+021401,La Paz,Nor Yungas,Coroico,LA PAZ,Nor Yungas,Coroico,25861,48.0994547774641
+021402,La Paz,Nor Yungas,Coripata,LA PAZ,Nor Yungas,Coripata,22328,34.4097097814403
+021501,La Paz,Abel Iturralde,Ixiamas,LA PAZ,Abel Iturralde,Ixiamas,10716,60.0597237775289
+021502,La Paz,Abel Iturralde,San Buenaventura,LA PAZ,Abel Iturralde,San Buenaventura,9484,32.9818641923239
+021601,La Paz,Bautista Saavedra,Charazani,LA PAZ,Bautista Saavedra,Charazani,15156,73.6935866983373
+021602,La Paz,Bautista Saavedra,Curva,LA PAZ,Bautista Saavedra,Curva,6301,74.638946199016
+021701,La Paz,Manco Kapac,Copacabana,LA PAZ,Manco Kapac,Copacabana,16853,50.6912715836943
+021702,La Paz,Manco Kapac,San Pedro de Tiquina,LA PAZ,Manco Kapac,San Pedro de Tiquina,8550,49.0292397660819
+021703,La Paz,Manco Kapac,Tito Yupanqui,LA PAZ,Manco Kapac,Tito Yupanqui,7243,70.3575866353721
+021801,La Paz,Gualberto Villarroel,San Pedro de Curahuara,LA PAZ,Gualberto Villarroel,San Pedro de Curahuara,8779,77.8904203212211
+021802,La Paz,Gualberto Villarroel,Papel Pampa,LA PAZ,Gualberto Villarroel,Papel Pampa,6414,75.3352042407234
+021803,La Paz,Gualberto Villarroel,Chacarilla,LA PAZ,Gualberto Villarroel,Chacarilla,1985,86.8513853904282
+021901,La Paz,General José Manuel Pando,Santiago de Machaca,LA PAZ,General José Manuel Pando,Santiago de Machaca,6546,68.7442713107241
+021902,La Paz,General José Manuel Pando,Catacora,LA PAZ,General José Manuel Pando,Catacora,5232,71.5022935779816
+022001,La Paz,Caranavi,Caranavi,LA PAZ,Caranavi,Caranavi,56747,55.8496484395651
+022002,La Paz,Caranavi,Alto Beni,LA PAZ,Caranavi,Alto Beni,10233,64.7512948304505
+030101,Cochabamba,Cercado,Cochabamba,COCHABAMBA,Cercado,Cochabamba,645638,16.9791740882662
+030201,Cochabamba,Campero,Aiquile,COCHABAMBA,Campero,Aiquile,22183,50.9985123743407
+030202,Cochabamba,Campero,Pasorapa,COCHABAMBA,Campero,Pasorapa,6351,53.0310187372067
+030203,Cochabamba,Campero,Omereque,COCHABAMBA,Campero,Omereque,6602,44.728870039382
+030301,Cochabamba,Ayopaya,Ayopaya,COCHABAMBA,Ayopaya,Ayopaya,20900,74.1626794258373
+030302,Cochabamba,Ayopaya,Morochata,COCHABAMBA,Ayopaya,Morochata,14142,85.0162636119361
+030303,Cochabamba,Ayopaya,Cocapata,COCHABAMBA,Ayopaya,Cocapata,18413,88.1605387497963
+030401,Cochabamba,Esteban Arze,Tarata,COCHABAMBA,Esteban Arze,Tarata,10481,41.522755462265
+030402,Cochabamba,Esteban Arze,Anzaldo,COCHABAMBA,Esteban Arze,Anzaldo,6866,73.5653946985144
+030403,Cochabamba,Esteban Arze,Arbieto,COCHABAMBA,Esteban Arze,Arbieto,28668,55.4834658853077
+030404,Cochabamba,Esteban Arze,Sacabamba,COCHABAMBA,Esteban Arze,Sacabamba,4814,73.5562941420856
+030501,Cochabamba,Arani,Arani,COCHABAMBA,Arani,Arani,10852,30.5105049760413
+030502,Cochabamba,Arani,Vacas,COCHABAMBA,Arani,Vacas,7902,63.8572513287775
+030601,Cochabamba,Arque,Arque,COCHABAMBA,Arque,Arque,9912,84.5137207425343
+030602,Cochabamba,Arque,Tacopaya,COCHABAMBA,Arque,Tacopaya,10091,82.637994252304
+030701,Cochabamba,Capinota,Capinota,COCHABAMBA,Capinota,Capinota,18896,37.9233700254022
+030702,Cochabamba,Capinota,Santiváñez,COCHABAMBA,Capinota,Santiváñez,7545,32.4320742213386
+030703,Cochabamba,Capinota,Sicaya,COCHABAMBA,Capinota,Sicaya,3864,51.5269151138716
+030801,Cochabamba,Germán Jordán,Cliza,COCHABAMBA,Germán Jordán,Cliza,20328,15.6434474616293
+030802,Cochabamba,Germán Jordán,Toco,COCHABAMBA,Germán Jordán,Toco,7148,39.717403469502
+030803,Cochabamba,Germán Jordán,Tolata,COCHABAMBA,Germán Jordán,Tolata,7485,30.9819639278557
+030901,Cochabamba,Quillacollo,Quillacollo,COCHABAMBA,Quillacollo,Quillacollo,162762,14.6115186591465
+030902,Cochabamba,Quillacollo,Sipesipe,COCHABAMBA,Quillacollo,Sipesipe,54837,29.6369239746886
+030903,Cochabamba,Quillacollo,Tiquipaya,COCHABAMBA,Quillacollo,Tiquipaya,60254,14.1949082218608
+030904,Cochabamba,Quillacollo,Vinto,COCHABAMBA,Quillacollo,Vinto,54651,20.9309985178679
+030905,Cochabamba,Quillacollo,Colcapirhua,COCHABAMBA,Quillacollo,Colcapirhua,65361,6.99040712351402
+031001,Cochabamba,Chapare,Sacaba,COCHABAMBA,Chapare,Sacaba,212991,20.3468691165354
+031002,Cochabamba,Chapare,Colomi,COCHABAMBA,Chapare,Colomi,20641,50.8986967685674
+031003,Cochabamba,Chapare,Villa Tunari,COCHABAMBA,Chapare,Villa Tunari,88597,56.1373409934874
+031101,Cochabamba,Tapacarí,Tapacarí,COCHABAMBA,Tapacarí,Tapacarí,23367,86.47665511191
+031201,Cochabamba,Carrasco,Totora,COCHABAMBA,Carrasco,Totora,13764,73.3435047951177
+031202,Cochabamba,Carrasco,Pojo,COCHABAMBA,Carrasco,Pojo,11361,68.9728016899921
+031203,Cochabamba,Carrasco,Pocona,COCHABAMBA,Carrasco,Pocona,11480,64.5121951219512
+031204,Cochabamba,Carrasco,Chimoré,COCHABAMBA,Carrasco,Chimoré,25551,44.7301475480412
+031205,Cochabamba,Carrasco,Puerto Villarroel,COCHABAMBA,Carrasco,Puerto Villarroel,62029,44.1309709974367
+031206,Cochabamba,Carrasco,Entre Ríos,COCHABAMBA,Carrasco,Entre Ríos,43168,41.3431245366938
+031301,Cochabamba,Mizque,Mizque,COCHABAMBA,Mizque,Mizque,18991,51.8982676004423
+031302,Cochabamba,Mizque,Vila Vila,COCHABAMBA,Mizque,Vila Vila,5062,82.5563018569735
+031303,Cochabamba,Mizque,Alalay,COCHABAMBA,Mizque,Alalay,3322,86.1228175797712
+031304,Cochabamba,Mizque,TIOC-Raqaypampa,COCHABAMBA,Mizque,TIOCaRaqaypampa,7697,91.2173574119787
+031401,Cochabamba,Punata,Punata,COCHABAMBA,Punata,Punata,34172,21.9858363572516
+031402,Cochabamba,Punata,Villa Rivero,COCHABAMBA,Punata,Villa Rivero,8296,37.0781099324976
+031403,Cochabamba,Punata,San Benito,COCHABAMBA,Punata,San Benito,12859,20.8958705964694
+031404,Cochabamba,Punata,Tacachi,COCHABAMBA,Punata,Tacachi,1255,29.5617529880478
+031405,Cochabamba,Punata,Villa Gualberto Villarroel,COCHABAMBA,Punata,Villa Gualberto Villarroel,3726,44.2565754159957
+031501,Cochabamba,Bolívar,Bolívar,COCHABAMBA,Bolívar,Bolívar,7639,85.8751145437885
+031601,Cochabamba,Tiraque,Tiraque,COCHABAMBA,Tiraque,Tiraque,17809,58.273906451794
+031602,Cochabamba,Tiraque,Shinahota,COCHABAMBA,Tiraque,Shinahota,25903,41.0917654325754
+040101,Oruro,Cercado,Oruro,ORURO,Cercado,Oruro,288663,12.3185167479033
+040102,Oruro,Cercado,Caracollo,ORURO,Cercado,Caracollo,21804,51.4492753623188
+040103,Oruro,Cercado,El Choro,ORURO,Cercado,El Choro,9366,93.006619688234
+040104,Oruro,Cercado,Paria,ORURO,Cercado,Paria,15273,59.8179794408433
+040201,Oruro,Abaroa,Challapata,ORURO,Abaroa,Challapata,34019,60.0311590581734
+040202,Oruro,Abaroa,Santuario de Quillacas,ORURO,Abaroa,Santuario de Quillacas,4891,57.5342465753425
+040301,Oruro,Carangas,Corque,ORURO,Carangas,Corque,15435,79.7732426303855
+040302,Oruro,Carangas,Choquecota,ORURO,Carangas,Choquecota,2416,77.1937086092715
+040401,Oruro,Sajama,Curahuara de Carangas,ORURO,Sajama,Curahuara de Carangas,6194,72.925411688731
+040402,Oruro,Sajama,Turco,ORURO,Sajama,Turco,5447,72.9943087938315
+040501,Oruro,Litoral,Huachacalla,ORURO,Litoral,Huachacalla,3707,22.2282168869706
+040502,Oruro,Litoral,Escara,ORURO,Litoral,Escara,4078,46.9347719470329
+040503,Oruro,Litoral,Cruz de Machacamarca,ORURO,Litoral,Cruz de Machacamarca,1436,43.5236768802228
+040504,Oruro,Litoral,Yunguyo del Litoral,ORURO,Litoral,Yunguyo del Litoral,863,27.694090382387
+040505,Oruro,Litoral,Esmeralda,ORURO,Litoral,Esmeralda,3778,41.8475383800953
+040601,Oruro,Poopó,Poopó,ORURO,Poopó,Poopó,8856,33.1187895212285
+040602,Oruro,Poopó,Pazña,ORURO,Poopó,Pazña,4010,43.1670822942643
+040603,Oruro,Poopó,Antequera,ORURO,Poopó,Antequera,3473,34.120357040023
+040701,Oruro,Pantaleón Dalence,Huanuni,ORURO,Pantaleón Dalence,Huanuni,19146,13.5224067690379
+040702,Oruro,Pantaleón Dalence,Machacamarca,ORURO,Pantaleón Dalence,Machacamarca,5999,26.9711618603101
+040801,Oruro,Ladislao Cabrera,Salinas de Garci Mendoza (Autonomía Indígena Originario Campesina de Salinas),ORURO,Ladislao Cabrera,Salinas de Garci Mendoza (Autonomía Indígena Originario Campesina de Salinas),15502,55.4444587795123
+040802,Oruro,Ladislao Cabrera,Pampa Aullagas,ORURO,Ladislao Cabrera,Pampa Aullagas,3124,58.4186939820743
+040901,Oruro,Sabaya,Sabaya,ORURO,Sabaya,Sabaya,14407,53.036718261956
+040902,Oruro,Sabaya,Coipasa,ORURO,Sabaya,Coipasa,1329,39.5033860045147
+040903,Oruro,Sabaya,Uru Chipaya (Nación Originaria Uru Chipaya),ORURO,Sabaya,Uru Chipaya (Nación Originaria Uru Chipaya),2245,67.0824053452116
+041001,Oruro,Saucarí,Toledo,ORURO,Saucarí,Toledo,11728,81.4034788540246
+041101,Oruro,Tomás Barrón,Eucaliptus,ORURO,Tomás Barrón,Eucaliptus,5151,49.7185012618909
+041201,Oruro,Sur Carangas,Andamarca,ORURO,Sur Carangas,Andamarca,6111,70.0376370479463
+041202,Oruro,Sur Carangas,Belén de Andamarca,ORURO,Sur Carangas,Belén de Andamarca,2911,54.7578151837856
+041301,Oruro,San Pedro de Totora,Totora,ORURO,San Pedro de Totora,Totora,6181,78.5148034298657
+041401,Oruro,Sebastián Pagador,Santiago de Huari,ORURO,Sebastián Pagador,Santiago de Huari,13112,55.5902989627822
+041501,Oruro,Mejillones,La Rivera,ORURO,Mejillones,La Rivera,1245,63.2931726907631
+041502,Oruro,Mejillones,Todos Santos,ORURO,Mejillones,Todos Santos,1065,36.3380281690141
+041503,Oruro,Mejillones,Carangas,ORURO,Mejillones,Carangas,1059,62.8895184135977
+041601,Oruro,Nor Carangas,Santiago de Huayllamarca,ORURO,Nor Carangas,Santiago de Huayllamarca,5739,68.0954870186444
+050101,Potosí,Tomás Frías,Potosí,POTOSÍ,Tomás Frías,Potosí,212009,16.7530623699937
+050102,Potosí,Tomás Frías,Tinguipaya,POTOSÍ,Tomás Frías,Tinguipaya,27423,90.6538307260329
+050103,Potosí,Tomás Frías,Yocalla,POTOSÍ,Tomás Frías,Yocalla,11774,50.0679463224053
+050104,Potosí,Tomás Frías,Urmiri,POTOSÍ,Tomás Frías,Urmiri,3052,86.7955439056357
+050201,Potosí,Rafael Bustillo,Uncía,POTOSÍ,Rafael Bustillo,Uncía,21219,51.0108864696734
+050202,Potosí,Rafael Bustillo,Chayanta,POTOSÍ,Rafael Bustillo,Chayanta,14714,57.3603370939242
+050203,Potosí,Rafael Bustillo,Llallagua,POTOSÍ,Rafael Bustillo,Llallagua,40510,27.3858306590965
+050204,Potosí,Rafael Bustillo,Chuquihuta Ayllu Jucumani,POTOSÍ,Rafael Bustillo,Chuquihuta Ayllu Jucumani,7818,67.7922742389358
+050301,Potosí,Cornelio Saavedra,Betanzos,POTOSÍ,Cornelio Saavedra,Betanzos,30337,60.6421201832745
+050302,Potosí,Cornelio Saavedra,Chaquí,POTOSÍ,Cornelio Saavedra,Chaquí,8811,59.2895244580638
+050303,Potosí,Cornelio Saavedra,Tacobamba,POTOSÍ,Cornelio Saavedra,Tacobamba,13579,90.4632152588556
+050401,Potosí,Chayanta,Colquechaca,POTOSÍ,Chayanta,Colquechaca,14544,67.759900990099
+050402,Potosí,Chayanta,Ravelo,POTOSÍ,Chayanta,Ravelo,15572,83.7015155407141
+050403,Potosí,Chayanta,Pocoata,POTOSÍ,Chayanta,Pocoata,30558,82.1945153478631
+050404,Potosí,Chayanta,Ocurí,POTOSÍ,Chayanta,Ocurí,12872,86.9872591671846
+050405,Potosí,Chayanta,San Pedro de Macha,POTOSÍ,Chayanta,San Pedro de Macha,19141,85.7217491249151
+050501,Potosí,Charcas,San Pedro,POTOSÍ,Charcas,San Pedro,26646,87.7617653681603
+050502,Potosí,Charcas,Toro Toro,POTOSÍ,Charcas,Toro Toro,10150,76.3645320197044
+050601,Potosí,Nor Chichas,Cotagaita,POTOSÍ,Nor Chichas,Cotagaita,27611,53.4895512657999
+050602,Potosí,Nor Chichas,Vitichi,POTOSÍ,Nor Chichas,Vitichi,9405,57.0122275385433
+050701,Potosí,Alonso de Ibáñez,Sacaca,POTOSÍ,Alonso de Ibáñez,Sacaca,15972,77.9927372902579
+050702,Potosí,Alonso de Ibáñez,Caripuyo,POTOSÍ,Alonso de Ibáñez,Caripuyo,8150,83.4723926380368
+050801,Potosí,Sur Chichas,Tupiza,POTOSÍ,Sur Chichas,Tupiza,43543,22.1137725926096
+050802,Potosí,Sur Chichas,Atocha,POTOSÍ,Sur Chichas,Atocha,9321,11.4579980688767
+050901,Potosí,Nor Lípez,"Colcha ""K""",POTOSÍ,Nor Lípez,"Colcha ""K""",10725,19.6550116550117
+050902,Potosí,Nor Lípez,San Pedro de Quemes,POTOSÍ,Nor Lípez,San Pedro de Quemes,1471,24.6770904146839
+051001,Potosí,Sur Lípez,San Pablo,POTOSÍ,Sur Lípez,San Pablo,2830,52.3321554770318
+051002,Potosí,Sur Lípez,Mojinete,POTOSÍ,Sur Lípez,Mojinete,944,60.4872881355932
+051003,Potosí,Sur Lípez,San Antonio de Esmoruco,POTOSÍ,Sur Lípez,San Antonio de Esmoruco,1835,60.7629427792915
+051101,Potosí,José María Linares,Puna,POTOSÍ,José María Linares,Puna,15379,55.0555952922817
+051102,Potosí,José María Linares,"Caiza ""D""",POTOSÍ,José María Linares,"Caiza ""D""",12184,40.7829940906106
+051103,Potosí,José María Linares,Ckochas,POTOSÍ,José María Linares,Ckochas,13650,86.6373626373626
+051201,Potosí,Antonio Quijarro,Uyuni,POTOSÍ,Antonio Quijarro,Uyuni,33173,29.7350254725228
+051202,Potosí,Antonio Quijarro,Tomave,POTOSÍ,Antonio Quijarro,Tomave,7512,59.4382321618743
+051203,Potosí,Antonio Quijarro,Porco,POTOSÍ,Antonio Quijarro,Porco,14170,27.9463655610445
+051204,Potosí,Antonio Quijarro,TIOC-Jatun Ayllu Yura,POTOSÍ,Antonio Quijarro,TIOC - Jatun Ayllu Yura,5540,54.3140794223827
+051301,Potosí,General Bernardino Bilbao,Arampampa,POTOSÍ,General Bernardino Bilbao,Arampampa,3437,79.6334012219959
+051302,Potosí,General Bernardino Bilbao,Acasio,POTOSÍ,General Bernardino Bilbao,Acasio,4163,72.6879654095604
+051401,Potosí,Daniel Campos,Llica,POTOSÍ,Daniel Campos,Llica,3958,33.2238504295099
+051402,Potosí,Daniel Campos,Tahua,POTOSÍ,Daniel Campos,Tahua,1481,38.2849426063471
+051501,Potosí,Modesto Omiste,Villazón,POTOSÍ,Modesto Omiste,Villazón,46728,21.5545283341894
+051601,Potosí,Enrique Baldivieso,San Agustín,POTOSÍ,Enrique Baldivieso,San Agustín,1968,31.6565040650407
+060101,Tarija,Cercado,Tarija,TARIJA,Cercado,Tarija,231295,13.3405391383298
+060201,Tarija,Arce,Padcaya,TARIJA,Arce,Padcaya,17415,43.3419465977605
+060202,Tarija,Arce,Bermejo,TARIJA,Arce,Bermejo,35741,16.9832964942223
+060301,Tarija,Gran Chaco,Yacuiba,TARIJA,Gran Chaco,Yacuiba,93267,21.5392368147362
+060302,Tarija,Gran Chaco,Caraparí,TARIJA,Gran Chaco,Caraparí,15145,28.0158468141301
+060303,Tarija,Gran Chaco,Villa Montes,TARIJA,Gran Chaco,Villa Montes,43400,27.1774193548387
+060401,Tarija,Avilez,Uriondo,TARIJA,Avilez,Uriondo,15636,35.9874648247634
+060402,Tarija,Avilez,Yunchará,TARIJA,Avilez,Yunchará,4614,52.2973558734287
+060501,Tarija,Méndez,San Lorenzo,TARIJA,Méndez,San Lorenzo,29760,30.6317204301075
+060502,Tarija,Méndez,El Puente,TARIJA,Méndez,El Puente,9344,40.9674657534247
+060601,Tarija,O'Connor,Entre Ríos,TARIJA,O'Connor,Entre Ríos,20109,43.0901586354369
+070101,Santa Cruz,Andrés Ibáñez,Santa Cruz de la Sierra,SANTA CRUZ  ,Andrés Ibáñez,Santa Cruz de la Sierra,1551843,10.4038875066614
+070102,Santa Cruz,Andrés Ibáñez,Cotoca,SANTA CRUZ  ,Andrés Ibáñez,Cotoca,103265,23.2731322326054
+070103,Santa Cruz,Andrés Ibáñez,Porongo,SANTA CRUZ  ,Andrés Ibáñez,Porongo,22361,17.3248065828899
+070104,Santa Cruz,Andrés Ibáñez,La Guardia,SANTA CRUZ  ,Andrés Ibáñez,La Guardia,144601,16.8643370377798
+070105,Santa Cruz,Andrés Ibáñez,El Torno,SANTA CRUZ  ,Andrés Ibáñez,El Torno,54030,25.2748473070516
+070201,Santa Cruz,Warnes,Warnes,SANTA CRUZ  ,Warnes,Warnes,145699,21.1429042066178
+070202,Santa Cruz,Warnes,Okinawa Uno,SANTA CRUZ  ,Warnes,Okinawa Uno,10239,23.7523195624573
+070301,Santa Cruz,Velasco,San Ignacio,SANTA CRUZ  ,Velasco,San Ignacio,63175,53.8013454689355
+070302,Santa Cruz,Velasco,San Miguel,SANTA CRUZ  ,Velasco,San Miguel,14295,56.1315145155649
+070303,Santa Cruz,Velasco,San Rafael,SANTA CRUZ  ,Velasco,San Rafael,8335,63.3113377324535
+070401,Santa Cruz,Ichilo,Buena Vista,SANTA CRUZ  ,Ichilo,Buena Vista,12669,28.1237666745599
+070402,Santa Cruz,Ichilo,San Carlos,SANTA CRUZ  ,Ichilo,San Carlos,18348,28.9949858295182
+070403,Santa Cruz,Ichilo,Yapacaní,SANTA CRUZ  ,Ichilo,Yapacaní,55455,37.9550987286989
+070404,Santa Cruz,Ichilo,San Juan,SANTA CRUZ  ,Ichilo,San Juan,9916,28.0254134731747
+070501,Santa Cruz,Chiquitos,San José,SANTA CRUZ  ,Chiquitos,San José,38751,53.5470052385745
+070502,Santa Cruz,Chiquitos,Pailón,SANTA CRUZ  ,Chiquitos,Pailón,50822,40.065326039904
+070503,Santa Cruz,Chiquitos,Roboré,SANTA CRUZ  ,Chiquitos,Roboré,17125,24.7474452554744
+070601,Santa Cruz,Sara,Portachuelo,SANTA CRUZ  ,Sara,Portachuelo,19921,12.9913156970032
+070602,Santa Cruz,Sara,Santa Rosa,SANTA CRUZ  ,Sara,Santa Rosa,17298,41.6406520985085
+070603,Santa Cruz,Sara,Colpa Bélgica,SANTA CRUZ  ,Sara,Colpa Bélgica,5845,26.7579127459367
+070701,Santa Cruz,Cordillera,Lagunillas,SANTA CRUZ  ,Cordillera,Lagunillas,5523,41.0284265797574
+070702,Santa Cruz,Cordillera,Charagua (Autonomía Guaraní Charagua Iyambae),SANTA CRUZ  ,Cordillera,Charagua (Autonomía Guaraní Charagua Iyambae),35262,58.5361011854121
+070703,Santa Cruz,Cordillera,Cabezas,SANTA CRUZ  ,Cordillera,Cabezas,30555,42.8113238422517
+070704,Santa Cruz,Cordillera,Cuevo,SANTA CRUZ  ,Cordillera,Cuevo,4853,33.113538017721
+070705,Santa Cruz,Cordillera,Gutiérrez (Autonomía Indígena Kereimba Iyaambae),SANTA CRUZ  ,Cordillera,Gutiérrez (Autonomía Indígena Kereimba Iyaambae),13597,69.4123703758182
+070706,Santa Cruz,Cordillera,Camiri,SANTA CRUZ  ,Cordillera,Camiri,30840,20.1459143968872
+070707,Santa Cruz,Cordillera,Boyuibe,SANTA CRUZ  ,Cordillera,Boyuibe,4995,35.9359359359359
+070801,Santa Cruz,Valle Grande,Vallegrande,SANTA CRUZ  ,Valle Grande,Vallegrande,16277,24.3042329667629
+070802,Santa Cruz,Valle Grande,Trigal,SANTA CRUZ  ,Valle Grande,Trigal,2305,16.0086767895879
+070803,Santa Cruz,Valle Grande,Moromoro,SANTA CRUZ  ,Valle Grande,Moromoro,2688,43.0059523809524
+070804,Santa Cruz,Valle Grande,Postrervalle,SANTA CRUZ  ,Valle Grande,Postrervalle,1717,36.0512521840419
+070805,Santa Cruz,Valle Grande,Pucará,SANTA CRUZ  ,Valle Grande,Pucará,1981,41.9485108531045
+070901,Santa Cruz,Florida,Samaipata,SANTA CRUZ  ,Florida,Samaipata,11221,27.3683272435612
+070902,Santa Cruz,Florida,Pampagrande,SANTA CRUZ  ,Florida,Pampagrande,9478,32.4330027431948
+070903,Santa Cruz,Florida,Mairana,SANTA CRUZ  ,Florida,Mairana,12428,33.5049887351143
+070904,Santa Cruz,Florida,Quirusillas,SANTA CRUZ  ,Florida,Quirusillas,3028,33.7186261558785
+071001,Santa Cruz,Obispo Santisteban,Montero,SANTA CRUZ  ,Obispo Santisteban,Montero,120410,16.1041441740719
+071002,Santa Cruz,Obispo Santisteban,General Saavedra,SANTA CRUZ  ,Obispo Santisteban,General Saavedra,16099,34.933846822784
+071003,Santa Cruz,Obispo Santisteban,Mineros,SANTA CRUZ  ,Obispo Santisteban,Mineros,22477,23.7754148685323
+071004,Santa Cruz,Obispo Santisteban,Fernández Alonso,SANTA CRUZ  ,Obispo Santisteban,Fernández Alonso,12484,28.3242550464595
+071005,Santa Cruz,Obispo Santisteban,San Pedro,SANTA CRUZ  ,Obispo Santisteban,San Pedro,13110,24.233409610984
+071101,Santa Cruz,Ñuflo de Chávez,Concepción,SANTA CRUZ  ,Ñuflo de Chávez,Concepción,28712,60.5321816662023
+071102,Santa Cruz,Ñuflo de Chávez,San Javier,SANTA CRUZ  ,Ñuflo de Chávez,San Javier,13877,47.5751243064063
+071103,Santa Cruz,Ñuflo de Chávez,San Julián,SANTA CRUZ  ,Ñuflo de Chávez,San Julián,42000,34.5428571428571
+071104,Santa Cruz,Ñuflo de Chávez,San Antonio de Lomerio,SANTA CRUZ  ,Ñuflo de Chávez,San Antonio de Lomerio,6120,50.3921568627451
+071105,Santa Cruz,Ñuflo de Chávez,San Ramón,SANTA CRUZ  ,Ñuflo de Chávez,San Ramón,8046,38.6651752423564
+071106,Santa Cruz,Ñuflo de Chávez,Cuatro Cañadas,SANTA CRUZ  ,Ñuflo de Chávez,Cuatro Cañadas,23744,29.3421495956873
+071201,Santa Cruz,Ángel Sandoval,San Matías,SANTA CRUZ  ,Ángel Sandoval,San Matías,14304,43.7290268456376
+071301,Santa Cruz,Manuel María Caballero,Comarapa,SANTA CRUZ  ,Manuel María Caballero,Comarapa,16721,39.8660367202918
+071302,Santa Cruz,Manuel María Caballero,Saipina,SANTA CRUZ  ,Manuel María Caballero,Saipina,5874,34.6782431052094
+071401,Santa Cruz,Germán Busch,Puerto Suárez,SANTA CRUZ  ,Germán Busch,Puerto Suárez,15612,17.7491673071996
+071402,Santa Cruz,Germán Busch,Puerto Quijarro,SANTA CRUZ  ,Germán Busch,Puerto Quijarro,16056,16.7663178873941
+071403,Santa Cruz,Germán Busch,El Carmen Rivero Tórrez,SANTA CRUZ  ,Germán Busch,El Carmen Rivero Tórrez,8026,42.1131323199601
+071501,Santa Cruz,Guarayos,Ascención de Guarayos,SANTA CRUZ  ,Guarayos,Ascención de Guarayos,32587,52.588455519072
+071502,Santa Cruz,Guarayos,Urubichá,SANTA CRUZ  ,Guarayos,Urubichá,6157,48.140328081858
+071503,Santa Cruz,Guarayos,El Puente,SANTA CRUZ  ,Guarayos,El Puente,16494,60.1491451436886
+080101,Beni,Cercado,Trinidad,BENI,Cercado,Trinidad,121156,28.8842484070124
+080102,Beni,Cercado,San Javier,BENI,Cercado,San Javier,7425,64.996632996633
+080201,Beni,Vaca Diez,Riberalta,BENI,Vaca Diez,Riberalta,104437,47.2476229688712
+080202,Beni,Vaca Diez,Guayaramerín,BENI,Vaca Diez,Guayaramerín,38300,27.0496083550914
+080301,Beni,General José Ballivián,Reyes,BENI,General José Ballivián,Reyes,10951,58.1955985754726
+080302,Beni,General José Ballivián,San Borja,BENI,General José Ballivián,San Borja,43210,61.0344827586207
+080303,Beni,General José Ballivián,Santa Rosa,BENI,General José Ballivián,Santa Rosa,10540,45.853889943074
+080304,Beni,General José Ballivián,Puerto Menor de Rurrenabaque,BENI,General José Ballivián,Puerto Menor de Rurrenabaque,19978,44.3287616378016
+080401,Beni,Yacuma,Santa Ana,BENI,Yacuma,Santa Ana,17388,45.0598113641592
+080402,Beni,Yacuma,Exaltación,BENI,Yacuma,Exaltación,7541,73.3059275958096
+080501,Beni,Moxos,San Ignacio,BENI,Moxos,San Ignacio,20617,54.4453606247272
+080601,Beni,Marbán,Loreto,BENI,Marbán,Loreto,4149,62.472885032538
+080602,Beni,Marbán,San Andrés,BENI,Marbán,San Andrés,14173,62.6402314259508
+080701,Beni,Mamoré,San Joaquín,BENI,Mamoré,San Joaquín,5981,36.1310817589032
+080702,Beni,Mamoré,San Ramón,BENI,Mamoré,San Ramón,5085,38.0334316617502
+080703,Beni,Mamoré,Puerto Siles,BENI,Mamoré,Puerto Siles,1040,44.4230769230769
+080801,Beni,Iténez,Magdalena,BENI,Iténez,Magdalena,11823,43.4745834390595
+080802,Beni,Iténez,Baures,BENI,Iténez,Baures,6917,53.5203122741073
+080803,Beni,Iténez,Huacaraje,BENI,Iténez,Huacaraje,4393,46.2326428408832
+080901,Beni,Territorio Indígena Multiétnico,TIOC-Territorio Indígena Multiétnico,BENI,Territorio Indígena Multiétnico,TIOC-Territorio Indígena Multiétnico,3842,77.9021343050495
+090101,Pando,Nicolás Suárez,Cobija,PANDO,Nicolás Suárez,Cobija,51164,14.408568524744
+090102,Pando,Nicolás Suárez,Porvenir,PANDO,Nicolás Suárez,Porvenir,8666,23.7479806138934
+090103,Pando,Nicolás Suárez,Bolpebra,PANDO,Nicolás Suárez,Bolpebra,2272,49.0757042253521
+090104,Pando,Nicolás Suárez,Bella Flor,PANDO,Nicolás Suárez,Bella Flor,3291,39.5624430264357
+090201,Pando,Manuripi,Puerto Rico,PANDO,Manuripi,Puerto Rico,6740,48.1008902077151
+090202,Pando,Manuripi,San Pedro,PANDO,Manuripi,San Pedro,3071,94.6271572777597
+090203,Pando,Manuripi,Filadelfia,PANDO,Manuripi,Filadelfia,7828,45.6566172713337
+090301,Pando,Madre de Dios,Puerto Gonzalo Moreno,PANDO,Madre de Dios,Puerto Gonzalo Moreno,11241,74.3439195801085
+090302,Pando,Madre de Dios,San Lorenzo,PANDO,Madre de Dios,San Lorenzo,9400,66.6276595744681
+090303,Pando,Madre de Dios,Sena,PANDO,Madre de Dios,Sena,9787,72.3408603249208
+090401,Pando,Abuná,Santa Rosa,PANDO,Abuná,Santa Rosa,2750,51.4909090909091
+090402,Pando,Abuná,Ingavi,PANDO,Abuná,Ingavi,2507,76.0670123653769
+090501,Pando,Federico Román,Nueva Esperanza,PANDO,Federico Román,Nueva Esperanza,1492,62.6675603217158
+090502,Pando,Federico Román,Villa Nueva,PANDO,Federico Román,Villa Nueva,2362,74.0897544453853
+090503,Pando,Federico Román,Santos Mercado,PANDO,Federico Román,Santos Mercado,2083,78.7325972155545

@@ -1,0 +1,34 @@
+Cuadro 4: BOLIVIA: POBLACIÓN OCUPADA DE 14 O MÁS AÑOS DE EDAD POR CATEGORÍA OCUPACIONAL Y SEXO, SEGÚN DEPARTAMENTO, PROVINCIA, MUNICIPIO O TERRITORIO INDÍGENA ORIGINARIO CAMPESINO (TIOC), ÁREA Y GRUPO DE EDAD, CENSOS 2001, 2012 Y 2024
+Categorías 2024 (columna del total): {49: 'Total (1)', 52: 'Trabajadora(or) por cuenta propia', 55: 'Empleada(o) u obrera(o) (2)', 58: 'Empleadora(or) o socia(o)', 61: 'Trabajadora(or) familiar o aprendiz sin remuneración (3)', 64: 'Cooperativista de producción', 67: 'Sin especificar'}
+Nota (2) del INE: presente - «Empleada(o) u obrera(o) incluye a los trabajadores del hogar»
+Unión: 343 de 343 municipios por departamento, provincia y nombre.
+
+4.a  Filas: 343 | códigos únicos: True | nulos: 0 | ASAL en [0, 100]: True
+4.b  Suma de categorías = total del Cuadro 4 en 343 de 343; máxima diferencia absoluta: 0
+4.c  Ocupados Cuadro 4 = ocupados Cuadro 1 en 343 de 343; máxima diferencia absoluta: 0
+4.d  TO recalculada (Cuadro 1) frente a la TO de la base: diferencia absoluta máxima 0.00e+00 -> UNIÓN CORRECTA
+4.e  ASAL nacional (fila Bolivia del Cuadro 4): 37.499 %; con la suma de los 343 municipios: 37.499 %; ocupados Bolivia 5,818,999 frente a suma municipal 5,818,999
+4.f  ASAL: media 24.83; desv. 12.34; mín. 6.75; mediana 22.24; máx. 58.65
+     5 más bajos:
+codigo_ine nombre_dep nombre_mun  asal_pct
+    030303 Cochabamba   Cocapata  6.753879
+    020901     La Paz    Luribay  6.909693
+    021105     La Paz  La Asunta  6.941316
+    020404     La Paz   Humanata  7.059510
+    020905     La Paz    Cairoma  7.128142
+     5 más altos:
+codigo_ine nombre_dep       nombre_mun  asal_pct
+    080402       Beni       Exaltación 54.556688
+    070202 Santa Cruz      Okinawa Uno 55.592612
+    071004 Santa Cruz Fernández Alonso 56.410616
+    070601 Santa Cruz      Portachuelo 57.593877
+    070603 Santa Cruz    Colpa Bélgica 58.646617
+     ASAL con NBI: Pearson -0.744; Spearman -0.761
+     ASAL con TO: Pearson -0.791; Spearman -0.817
+     TO con las categorías (Pearson / Spearman):
+       pct_cuenta_propia      +0.782 / +0.798
+       pct_asalariados        -0.791 / -0.817
+       pct_empleador          -0.426 / -0.566
+       pct_familiar_sin_rem   +0.294 / +0.320
+       pct_cooperativista     -0.037 / +0.216
+     % sin especificar sobre ocupados: media 10.64; máx. 22.79
