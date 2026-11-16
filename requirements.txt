@@ -6,4 +6,8 @@ shapely
 openpyxl
 scipy
 statsmodels
-libpysal
+libpysal==4.15.1
+esda==2.10.0
+spreg==1.9.2
+mapclassify==2.11.0
+matplotlib

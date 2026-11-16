@@ -1,6 +1,6 @@
-# Determinantes geoespaciales del NBI municipal en Bolivia: extracción de datos
+# Determinantes geoespaciales del NBI municipal en Bolivia
 
-Código, datos y resultados de la extracción de variables para la tesis de licenciatura en Ingeniería Financiera (Universidad Católica Boliviana "San Pablo", Cochabamba):
+Código, datos y resultados (extracción de variables y modelo econométrico espacial) de la tesis de licenciatura en Ingeniería Financiera (Universidad Católica Boliviana "San Pablo", Cochabamba):
 
 > *Determinantes geoespaciales del Índice de Necesidades Básicas Insatisfechas municipal en Bolivia: un modelo de econometría espacial con datos del Censo 2024.*
 
@@ -41,8 +41,35 @@ datos/
   resultados/      CSV finales por fuente, base unida, procedencia.json y control de calidad
   espaciales/      Centroides, vecinos tipo reina y límites simplificados (solo para mapas)
   diagnostico/     Diagnóstico del fallo de Coripata (escenas y bisección)
-docs/              Estado de la extracción, notas del INE y hallazgos del código de Peñafiel
+modelo/            Estimación por etapas (00 a 09) y correr_todo.sh
+docs/              Estado de la extracción y del modelo, pendientes de la tesis, notas del INE y hallazgos de Peñafiel
 ```
+
+## Modelo
+
+Especificación aprobada: modelo de error espacial (SEM) estimado por GMM robusto a heterocedasticidad (`spreg.GM_Error_Het`), matriz k-NN con k = 5 (AIC mínimo), estandarizada por filas, n = 343:
+
+NBI = β₀ + β₁ ln VIIRS + β₂ NDVI + β₃ MNDWI + β₄ TO + β₅ ln WorldCover + u,  u = λWu + ε
+
+| Script | Etapa | Salidas |
+|---|---|---|
+| `00_verificar_datos.py` | Integridad de la base y cifras documentadas | consola |
+| `01_descriptivos_mapas.py` | Descriptivos y mapas | `etapa1_tablas.xlsx`, fig1–fig4 |
+| `02_moran_lisa.py` | I de Moran (k = 2 a 15) y LISA con FDR (k = 6) | `etapa2_tablas.xlsx`, fig5–fig8 |
+| `03_mco_lm.py` | MCO (HC1), diagnósticos y pruebas LM | `etapa3_tablas.xlsx`, fig9–fig14 |
+| `04_modelo_sem.py` | SEM para k = 2 a 15 y elección de k | `etapa4_tablas.xlsx`, fig15–fig19 |
+| `05_robustez.py` | 12 pruebas de robustez (R1–R7) | `etapa5_tablas.xlsx`, fig20 |
+| `06_hipotesis.py` | Contraste de hipótesis | `etapa6_tablas.xlsx`, fig21 |
+| `07_robustez_asalarizacion.py` | Tasa de asalarización en lugar de la TO | `etapa7_tablas.xlsx`, fig22 |
+| `08_cifras_complementarias.py` | Cifras citadas fuera de las tablas | `cifras_complementarias.xlsx` |
+| `09_supuestos_distribucion.py` | Normalidad de residuos y NBI en logit | `supuestos_distribucion.xlsx` |
+
+```bash
+pip install -r requirements.txt
+bash modelo/correr_todo.sh salidas_modelo   # desde la raíz; ~1 minuto
+```
+
+Probado con Python 3.13, libpysal 4.15.1, esda 2.10.0, spreg 1.9.2, mapclassify 2.11.0, statsmodels 0.15.0 y geopandas 1.2.0. Con esas versiones y la semilla fija (20261113) se reproducen las cifras de [`docs/estado_modelo.md`](docs/estado_modelo.md). La única diferencia que marca `cifras_complementarias.xlsx` (VIF de NDVI 1,20 frente a 2,5) es un error ya corregido del registro, no del cálculo. Ante cualquier diferencia entre ese documento y una tabla, vale la tabla.
 
 ## Cómo reproducir la extracción
 

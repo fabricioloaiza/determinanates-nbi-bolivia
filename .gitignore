@@ -3,3 +3,4 @@ __pycache__/
 extraccion/salidas/
 .ipynb_checkpoints/
 .DS_Store
+salidas_modelo/
