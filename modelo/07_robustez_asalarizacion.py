@@ -93,7 +93,7 @@ for esp, xv in ESPEC.items():
                       "z": z, "p": p, "IC 95 % inferior": b - Z2 * ee, "IC 95 % superior": b + Z2 * ee,
                       "Efecto de +1 DE (puntos de NBI)": b * de if v in xv else np.nan})
     ajuste.append({"Especificación": esp, "n": m.n, "Pseudo-R²": m.pr2, "λ (GMM)": m.betas[-1, 0],
-                   "AIC (ML_Error)": ml.aic, "log-verosimilitud (ML_Error)": ml.logll,
+                   "AIC (ML_Error)": 2 * (ml.k + 1) - 2 * ml.logll,  # cuenta λ (ver 04_modelo_sem.py) "log-verosimilitud (ML_Error)": ml.logll,
                    "I de Moran residuos filtrados": mi.I, "p (perm.)": mi.p_sim})
 t33 = pd.DataFrame(filas)
 t34 = pd.DataFrame(ajuste)

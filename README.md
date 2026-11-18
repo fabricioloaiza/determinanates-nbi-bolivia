@@ -41,7 +41,7 @@ datos/
   resultados/      CSV finales por fuente, base unida, procedencia.json y control de calidad
   espaciales/      Centroides, vecinos tipo reina y límites simplificados (solo para mapas)
   diagnostico/     Diagnóstico del fallo de Coripata (escenas y bisección)
-modelo/            Estimación por etapas (00 a 09) y correr_todo.sh
+modelo/            Estimación por etapas (00 a 10) y correr_todo.sh
 docs/              Estado de la extracción y del modelo, pendientes de la tesis, notas del INE y hallazgos de Peñafiel
 ```
 
@@ -57,12 +57,13 @@ NBI = β₀ + β₁ ln VIIRS + β₂ NDVI + β₃ MNDWI + β₄ TO + β₅ ln Wo
 | `01_descriptivos_mapas.py` | Descriptivos y mapas | `etapa1_tablas.xlsx`, fig1–fig4 |
 | `02_moran_lisa.py` | I de Moran (k = 2 a 15) y LISA con FDR (k = 6) | `etapa2_tablas.xlsx`, fig5–fig8 |
 | `03_mco_lm.py` | MCO (HC1), diagnósticos y pruebas LM | `etapa3_tablas.xlsx`, fig9–fig14 |
-| `04_modelo_sem.py` | SEM para k = 2 a 15 y elección de k | `etapa4_tablas.xlsx`, fig15–fig19 |
+| `04_modelo_sem.py` | SEM para k = 2 a 15 y elección de k (el AIC del SEM cuenta λ) | `etapa4_tablas.xlsx`, fig15–fig19 |
 | `05_robustez.py` | 12 pruebas de robustez (R1–R7) | `etapa5_tablas.xlsx`, fig20 |
 | `06_hipotesis.py` | Contraste de hipótesis | `etapa6_tablas.xlsx`, fig21 |
 | `07_robustez_asalarizacion.py` | Tasa de asalarización en lugar de la TO | `etapa7_tablas.xlsx`, fig22 |
 | `08_cifras_complementarias.py` | Cifras citadas fuera de las tablas | `cifras_complementarias.xlsx` |
 | `09_supuestos_distribucion.py` | Normalidad de residuos y NBI en logit | `supuestos_distribucion.xlsx` |
+| `10_modelo_solo_satelital.py` | SEM solo con variables satelitales (sin la TO) | `etapa10_tablas.xlsx` |
 
 ```bash
 pip install -r requirements.txt

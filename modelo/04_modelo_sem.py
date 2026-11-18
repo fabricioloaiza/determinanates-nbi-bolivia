@@ -107,11 +107,17 @@ for k in K_RANGO:
     I_ml, p_ml = moran_perm(ml.e_filtered, w)
     I_ols, p_ols = moran_perm(ols.resid, w)
     lr = 2 * (ml.logll - ols.llf)
+    # Corrección (18/11/2026): en spreg 1.9.2, ML_Lag suma ρ al número de parámetros del AIC
+    # (self.k += 1), pero ML_Error no suma λ. Para comparar SEM con SAR y con MCO en igualdad
+    # de condiciones, el AIC del SEM se calcula contando λ: AIC = 2(k + 1) − 2 ln L.
+    aic_sem = 2 * (ml.k + 1) - 2 * ml.logll
+    assert abs((aic_sem - 2) - ml.aic) < 1e-8
+    bic_sem = (ml.k + 1) * np.log(n) - 2 * ml.logll
     filas.append({
         "k": k,
         "Pseudo-R² GM_Error_Het": het.pr2, "Pseudo-R² GM_Error": gm.pr2, "Pseudo-R² ML_Error": ml.pr2,
-        "AIC ML_Error (SEM)": ml.aic, "BIC ML_Error (SEM)": ml.schwarz, "Log-verosimilitud SEM": ml.logll,
-        "AIC ML_Lag (SAR)": lag.aic, "AIC SEM − AIC SAR": ml.aic - lag.aic,
+        "AIC ML_Error (SEM)": aic_sem, "BIC ML_Error (SEM)": bic_sem, "Log-verosimilitud SEM": ml.logll,
+        "AIC ML_Lag (SAR)": lag.aic, "AIC SEM − AIC SAR": aic_sem - lag.aic,
         "λ GM_Error_Het": het.betas[-1, 0], "EE λ (Het)": het.std_err[-1], "p λ (Het)": het.z_stat[-1][1],
         "λ GM_Error": gm.betas[-1, 0], "λ ML_Error": ml.lam, "p λ (ML)": ml.z_stat[-1][1],
         "LR SEM frente a MCO": lr, "p LR": stats.chi2.sf(lr, 1),

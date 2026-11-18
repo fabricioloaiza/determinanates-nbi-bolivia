@@ -20,3 +20,4 @@ python modelo/07_robustez_asalarizacion.py "$BASE" "$CENT" $R/asalarizacion_cens
 python modelo/08_cifras_complementarias.py "$BASE" "$CENT" "$REINA" $R/altitud_srtm.csv \
     $R/asalarizacion_censo2024.csv "$OUT" --etapa2 "$OUT/etapa2_tablas.xlsx"
 python modelo/09_supuestos_distribucion.py "$BASE" "$CENT" "$OUT"
+python modelo/10_modelo_solo_satelital.py "$BASE" "$CENT" "$OUT"
