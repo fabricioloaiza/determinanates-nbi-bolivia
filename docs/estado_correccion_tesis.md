@@ -201,3 +201,38 @@ Decisión del usuario (19/11/2026): la versión corregida de VIIRS pasa a ser la
 ## Pendiente
 - Revisión del Capítulo IV por el usuario, en especial las explicaciones marcadas como plausibles (VIIRS frente a Peñafiel, NDVI y contraste ecológico, TO alta «por necesidad»).
 - Actualizar en Word el índice, la lista de tablas y la de figuras.
+
+## v4.7 (19/11/2026) — correcciones del examen de defensa (segmento 1 sobre la v4.6)
+
+Aprobado por el usuario: grupo A completo y grupo B completo. Sin cálculos nuevos: todas las cifras salen de tablas existentes (F4, F5, F6, I3, I4). Archivo: `Tesis_Determinantes_Geoespaciales_NBI_Estructura_4.7.docx` (190 páginas; validado). Fuentes: `text0.py`, `text1.py`, `text24.py`, `text41.py`, `text42.py`, `text43.py`, `text5.py`, `content.py`, `subs.py`, `refs43.py`, `build.py`, `g2.py` y el nuevo `g3.py` (capítulos I a III, se corre después de `g2.py`).
+
+**Orden de construcción:** extraer `base.docx` en `v38/` → `build.py` → `g2.py` → `g3.py` → `zip -XrDyq` → `validate.py`.
+
+### Grupo A
+- **A1. Castro Calisaya (2018)** (LAJED n.º 29, pp. 103–147; NBI municipal 1992, 2001 y 2012; SEM, SARAR y rezago; contigüidad reina; urbanización negativa en los tres censos; sin datos satelitales). Verificado en el PDF del artículo. Se eliminan todas las afirmaciones de unicidad:
+  - Introducción, párr. 3: «el único antecedente … (Vargas, 2004) antecede en dos décadas…» → «los antecedentes de econometría espacial aplicada a la pobreza municipal no incorporan indicadores de origen satelital: Vargas (2004)… y Castro Calisaya (2018)…».
+  - 1.1.2: «el antecedente directo es Vargas (2004)» → «el primer antecedente es Vargas (2004)»; párrafo nuevo sobre Castro Calisaya.
+  - 1.2.1: «El único antecedente nacional … (Vargas, 2004) utiliza…» → «Los antecedentes nacionales … tampoco lo hacen: Vargas (2004)… y Castro Calisaya (2018)…»; última frase «pero no a un modelo explicativo del NBI municipal» → «… con variables satelitales» (`subs.py`).
+  - 1.2.1.1 (segunda causa): «el único antecedente nacional…» → «los antecedentes nacionales … se basan en información censal y geográfica, sin datos satelitales. Vargas (2004)…»; «no existe una réplica metodológica de Vargas (2004) que incorpore ni el NBI ni datos posteriores al Censo 2012» → frase sobre Castro Calisaya + «no existe un modelo de econometría espacial del NBI municipal con datos satelitales ni con información posterior al Censo 2012».
+  - 1.5.3: «el único antecedente…» y «veinte años después del único precedente nacional» → «los antecedentes … tampoco usan datos satelitales…» y «una actualización metodológica de esa línea de trabajo, con el Censo 2024 y datos satelitales».
+  - 2.3.1: título (B6) → «Antecedentes en Bolivia: Vargas (2004), Castro Calisaya (2018) y Méndez y Gonzales (2021)» (título e índice); párrafo nuevo sobre Castro Calisaya; «ambos estudios … ninguno usa el NBI ni variables de teledetección» → «los tres estudios … ninguno usa variables de teledetección».
+  - 2.3.6 (antes de la Tabla 1): «el NBI se ha modelado espacialmente a nivel local en Colombia y Ecuador» → «… en Colombia, Ecuador y Bolivia (Castro Calisaya, 2018)».
+  - Tabla 1: fila nueva después de Vargas: «Castro Calisaya (2018) | Bolivia | Municipio (312, 327 y 337) | Pobreza por NBI (censos de 1992, 2001 y 2012) | SEM, SARAR y SAR | No».
+  - 4.2 («Frente a los antecedentes»): la dependencia espacial en Bolivia también la documenta Castro Calisaya (2018) con el NBI; se agrega la coincidencia sobre la urbanización.
+  - Referencias: 109 → 110.
+- **A2. SDEM.** 4.1.3.4 «Ese modelo no se estimó…» → «…se estimó solo como cálculo complementario (Tablas F4 y F5); sus resultados se discuten en el 4.2.4 y en la quinta limitación». 4.2.7 «requiere modelos con rezago espacial que esta investigación no estimó» → «… como el modelo Durbin espacial del error, que en esta investigación se estimó solo como cálculo complementario». 2.º lineamiento «pero ese modelo no se estimó» → el SDEM indica asociación con las características de los vecinos (MNDWI y TO), no forma parte del contraste y no cuantifica el efecto de una inversión.
+- **A3.** 4,58 → 4,57 en resumen, abstract (4.58 → 4.57) y conclusiones.
+- **A4.** 15.ª limitación: −3,29 → −3,28; z −9,15 → −9,14 (Tabla F6).
+- **A5. Figura 13:** «tasa de ocupación…» → «Tasa de ocupación…»; `g2.py`/`tasa()` ahora pone mayúscula después de «Figura N» o «Tabla N».
+- **A6. VIIRS cf_cvg.** 2.2.2: «promediando la radiancia de todos los píxeles…» → «… de los píxeles … que tienen al menos una observación despejada en el mes»; ec. (3): «n_i es el número total de píxeles contenidos en el municipio i» → «el número de píxeles, con al menos una observación despejada en el mes (banda cf_cvg > 0; apartado 3.4.3.1), contenidos en el municipio i». Tablas 3 y 5: fila VIIRS «calculada con los píxeles que tienen observaciones despejadas (cf_cvg > 0)».
+- **A7. Residuos.** Introducción: «…y no existe todavía un ejercicio equivalente para el contexto boliviano» → «…y, hasta donde alcanza la revisión, no existe todavía un ejercicio equivalente para Bolivia». 2.3.4: «que respalda a la luminosidad nocturna como aproximación confiable de la pobreza» → «que los autores interpretan como respaldo a la luminosidad nocturna como aproximación de la pobreza en ese contexto». Resumen y abstract: «la tasa de asalarización, incluida en un modelo exploratorio, se asocia en cambio con menos pobreza» / «included in an exploratory model».
+
+### Grupo B
+- **B1. Tercera hipótesis.** Tabla 22: columna nueva «SDEM / densidad» (Igual/cambia; Igual/igual; Cambia/cambia; Igual/—; Igual/igual) y nota ampliada; anchos de columna reajustados y letra de 9 pt. 4.2.4: «…y tampoco se sostiene cuando la urbanización se mide con la densidad de población (−22,20; z = −1,00; Tabla F6)». Conclusiones: «reciben apoyo en el modelo principal … el apoyo a la tercera depende de la especificación: … con la densidad … en este último caso la asociación pasa a los vecinos».
+- **B2. Primera hipótesis.** 4.2.2: «También lo es cuando la urbanización se mide con la densidad de población … (−5,05; z = −2,67; Tabla F6)». Conclusiones: «…no añade información, aunque sí es significativa cuando la urbanización se mide con la densidad de población o cuando se excluye la tasa de ocupación».
+- **B3. 15.ª limitación:** reparametrización −10,19 × ln(superficie construida por habitante) − 5,36 × ln(densidad), sin estimación nueva.
+- **B4. 11.ª limitación:** la prueba de Hausman supone errores homocedásticos y compara el MCO con el SEM por máxima verosimilitud, no con el estimador principal.
+- **B5. 5.ª limitación:** interpretación del rezago positivo de la TO (0,66) como patrón regional del empleo agropecuario y de subsistencia, no como efecto del empleo de los vecinos.
+- **B6.** Título del 2.3.1 (ver A1).
+
+Pendiente en Word: actualizar el índice (cambia el título del 2.3.1) y las listas de tablas y figuras.
