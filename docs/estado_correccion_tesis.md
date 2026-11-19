@@ -236,3 +236,43 @@ Aprobado por el usuario: grupo A completo y grupo B completo. Sin cálculos nuev
 - **B6.** Título del 2.3.1 (ver A1).
 
 Pendiente en Word: actualizar el índice (cambia el título del 2.3.1) y las listas de tablas y figuras.
+
+## v4.8 (19/11/2026) — auditoría de relleno que distorsiona
+
+Aplicada según la revisión del usuario: grupo A completo, grupo B («Cambiar»), NDVI suavizado, Jean et al. en un solo lugar y grupo C. Sin cálculos nuevos. Archivo: `Tesis_Determinantes_Geoespaciales_NBI_Estructura_4.8.docx` (189 páginas; validado; 30 bloques de diferencias contra la v4.7, todos previstos). Fuentes: `text1.py`, `text24.py`, `text42.py`, `text43.py`, `subs.py` y el nuevo `g4.py` (capítulos I a III, se corre después de `g3.py`), más `arbol_v48.py` (Figura 1).
+
+**Orden de construcción:** extraer `base.docx` en `v38/` → `build.py` → `g2.py` → `g3.py` → `g4.py` → `zip -XrDyq` → `validate.py`.
+
+### A. Afirmaciones falsas o contradictorias
+- 1.1.2: «agenda… de la cual Bolivia permanece hasta ahora al margen» → «…en la que las estimaciones oficiales de pobreza de Bolivia todavía no incorporan imágenes satelitales ni econometría espacial» (Bolivia sí hizo mapas por áreas pequeñas; la CEPAL la incluye en sus estimaciones).
+- Introducción y 1.5.2: «a nivel subnacional» → «a nivel municipal»; se borra «al punto que organismos como la CEPAL debieron reportar cifras nacionales rezagadas… mientras esperaban los resultados del nuevo censo» (sin fuente; la CEPAL usa encuestas de hogares).
+- 2.2.1.2: «la limitación … que esta investigación busca mitigar mediante…» → «la limitación que motiva estudiar qué variables satelitales … se asocian con el NBI, como paso previo para evaluar si podrían ayudar a mitigarla (apartado 1.5.2)».
+- 2.2.4: se borra «precisamente el uso conjunto que adopta este trabajo».
+- 2.1.3: «todos por debajo de los 50 documentos» → «de 53 documentos o menos» (Indonesia: 53).
+- 2.1.4: «la mayor parte de esa producción proviene de la salud pública … y de las ciencias ambientales» → «una parte importante…»; se quita la coma entre sujeto y verbo en «económico-econométrico, constituye».
+- Tercer lineamiento: «se mantiene en todas las pruebas de robustez» → «en 11 de las 12». La frase de la prueba conjunta del 4.2.2 no se toca.
+- 1.2.3: «constituyen una dimensión estructural de las NBI» → «se relacionan con las NBI —aunque el NBI no incluye un componente de empleo— por una vía que…».
+- 3.1.2.3: «El estudio atiende las tres condiciones» → «las atiende solo en parte» (la TO sale del mismo censo; la cobertura construida es un acervo que coexiste con las viviendas), con remisión a las limitaciones primera y séptima.
+
+### B. Exageraciones
+- Planteamiento del problema (sin tocar la pregunta, los objetivos ni las hipótesis): cierre del 1.2.1, introducción de las Causas y 1.2.3 pasan de «ausencia de un modelo actualizado de medición» a «falta de evidencia sobre qué determinantes geoespaciales satelitales se asocian con el NBI, una vez controlada la dependencia espacial»; 1.5.1: «tiene el potencial de mejorar la focalización…» → «aporta información para focalizar programas sociales y para coordinarlos entre municipios vecinos».
+- Efectos (1.2.1.2): «cuatro efectos que afectan directamente» → «tres efectos que afectan»; primer efecto atribuido a la periodicidad del censo, prolongado por la falta de evidencia; «sin ninguna capacidad de seguimiento» → «sin un seguimiento intercensal de la pobreza municipal»; se elimina el cuarto efecto («rezago metodológico»), que repetía la tercera causa.
+- **Figura 1 (árbol de problemas) redibujada** (`arbol_v48.py`): la original tenía los rótulos CAUSAS y EFECTOS invertidos, la primera causa duplicada, flechas del problema hacia las causas y el problema «…veinte años después del único antecedente nacional (Vargas, 2004)». La nueva tiene 3 efectos, el problema reformulado, 4 causas (con Vargas y Castro Calisaya) y flechas causa → problema → efecto.
+- Cifras: «casi el doble» → «1,7 veces más» (2.057.071 / 1.194.542); «casi tres décadas» → «unas dos décadas».
+- 1.5.3: «premisa que la evidencia … confirma de forma directa» → «premisa coherente con la evidencia empírica reciente».
+- Bibliometría: 2.1.2 ya no atribuye el crecimiento a los satélites («coincide en el tiempo…, aunque la búsqueda no permite atribuirle ese crecimiento»); 2.1.5.1 «confirmando … el mismo vacío» → «se observa en el mapa de coocurrencias, lo que coincide con…»; 2.1.5.3 «confirma lo mismo» → «coincide…, aunque se construye con los mismos datos».
+- 2.2.6: «el canal fundamental para la reducción de la pobreza» → «un canal central para la reducción de la pobreza por ingresos», y frase nueva: la evidencia es de pobreza por ingresos en Europa y su vínculo con el NBI es indirecto. 2.4 (TO): misma advertencia, con remisión al 2.2.6.
+- 4.2.5: frase nueva que remite a la decimoquinta limitación (parte de la asociación puede ser mecánica).
+- 4.2.6: «aporta la evidencia que respalda» → «El modelo exploratorio… aporta un indicio a favor»; «en el modelo exploratorio, la calidad del empleo…». Cuarto lineamiento: «En ese modelo exploratorio, lo que distingue…».
+- 3.1.3: «Todas las fuentes cumplen … exactitud … instituciones oficiales o científicas» → «Las fuentes cumplen … autoridad, objetividad y actualidad: … oficiales, científicas o de proyectos de datos abiertos documentados» + exactitud de WorldCover (76,7 %) y capa de límites referencial. 3.1.4: «se garantiza» → «se facilita».
+- 2.2.3: el NDVI «se ha usado como aproximación de condiciones de vida» (antes «lo convierte en un proxy relevante»).
+- Jean et al. (2016) queda en la Introducción (y en el 2.4); se quita del 1.2.1 y de la tercera causa, junto con la frase repetida de Weidmann y Schutte, Oviedo y Newhouse.
+
+### C
+- 1.2.1: «busca replicar y adaptar» → «busca adaptar».
+- 2.2.2: VIIRS «aproximadamente 500 metros» → «compuestos de 15 segundos de arco, unos 464 m en el ecuador» (igual que el 3.4.3.1).
+
+### Pendiente (decisión del usuario)
+- 3.1.4 y Tabla 4: la «ficha de registro de datos» y la «ficha de análisis de documentos» no aparecen en ningún anexo.
+- Repeticiones opcionales: «capacidad técnica instalada» (×3) y USD 68 millones (×2).
+- En Word: actualizar el índice y las listas.
