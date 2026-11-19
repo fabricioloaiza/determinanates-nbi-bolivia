@@ -15,7 +15,7 @@ La metodología toma como base el trabajo de Peñafiel (2026) para Ecuador ([rep
 | NBI (dependiente) | INE, Censo 2024, POBREZA.xlsx | % de personas pobres por NBI |
 | Tasa de ocupación (TO) | INE, Censo 2024, Características económicas | ocupados / PET (14+ años) × 100 |
 | Tasa de asalarización | INE, Censo 2024, Características económicas, Cuadro 4 | asalariados / ocupados con categoría × 100 |
-| Luminosidad nocturna | `NOAA/VIIRS/DNB/MONTHLY_V1/VCMSLCFG` | principal: media de las 12 medias mensuales (log); robustez: VNL V2.2 `average_masked` |
+| Luminosidad nocturna | `NOAA/VIIRS/DNB/MONTHLY_V1/VCMSLCFG` | principal (desde el 19/11/2026): media de las 12 medias mensuales calculadas solo con píxeles con `cf_cvg` > 0 (log); robustez: la misma sin máscara (variable anterior), ponderada por `cf_cvg` y VNL V2.2 `average_masked` |
 | NDVI y MNDWI | `COPERNICUS/S2_HARMONIZED` | escenas con <20 % de nubes, máscara Cloud Score+ (`cs_cdf` ≥ 0,60), media anual, 10 m |
 | Cobertura construida | `ESA/WorldCover/v200` (2021, clase 50) | principal (log); robustez: `GOOGLE/DYNAMICWORLD/V1` 2023 (moda anual, clase 6) |
 | MODIS urbano | `MODIS/061/MCD12Q1` (clase 13) | reemplazado: 112 municipios en cero y signo inestable |
@@ -29,14 +29,15 @@ Las decisiones y las cifras que las respaldan están en [`docs/estado_extraccion
 extraccion/        Scripts de Earth Engine y sus insumos (se ejecutan desde esta carpeta)
   extraccion_gee_2023.py          VIIRS, Sentinel-2, MODIS y cobertura construida
   extraccion_altitud_srtm.py      Altitud SRTM (reutiliza funciones del anterior)
-  extraccion_viirs_cfcvg.py       VIIRS sin píxeles con cf_cvg = 0 (robustez; reutiliza funciones del primero)
+  extraccion_viirs_cfcvg.py       VIIRS sin píxeles con cf_cvg = 0 (variable principal; reutiliza funciones del primero)
   municipios_bolivia_2024_detalle_shp.zip   Límites municipales (ver licencia abajo)
   tabla_municipios_ine.csv        Unión codigo_ine ↔ nombres del INE, con NBI 2024
 preparacion/       Unión con el INE, derivados espaciales y selección de variables
   union_ine_limites.py, derivados_espaciales.py, simplificar_limites.py
   extraccion_asalarizacion.py     Tasa de asalarización desde el Cuadro 4 del INE
+  viirs_principal_cfcvg.py        Pone en la base el VIIRS con máscara cf_cvg > 0 (variable principal)
   seleccion_variables/            Análisis que respaldan la elección de VIIRS y de la cobertura construida
-pruebas/           Pruebas del script de extracción con un Earth Engine simulado
+pruebas/           Pruebas del script de extracción con un Earth Engine simulado, y comparar_salidas.py (compara dos corridas completas)
 datos/
   ine/             POBREZA.xlsx y la base del INE de 343 municipios
   resultados/      CSV finales por fuente, base unida, procedencia.json y control de calidad
@@ -70,7 +71,7 @@ NBI = β₀ + β₁ ln VIIRS + β₂ NDVI + β₃ MNDWI + β₄ TO + β₅ ln Wo
 | `13_hausman_espacial.py` | Prueba de Hausman espacial (Pace y LeSage, 2008), MCO frente a SEM por ML, k = 2 a 15 | `etapa13_tablas.xlsx` |
 | `14_sdem.py` | Modelo Durbin espacial del error (SDEM): efectos directos, indirectos y totales, k = 2 a 15 | `etapa14_tablas.xlsx` |
 | `15_densidad.py` | Densidad de población del censo en lugar de la cobertura construida y junto a ella, k = 2 a 15 | `etapa15_tablas.xlsx` |
-| `16_viirs_cfcvg.py` | VIIRS calculado solo con píxeles observados (cf_cvg > 0) frente al original, k = 2 a 15; requiere `datos/resultados/viirs_cfcvg_2023.csv` | `etapa16_tablas.xlsx` |
+| `16_viirs_cfcvg.py` | Modelo principal (VIIRS con cf_cvg > 0) frente al VIIRS sin máscara (anterior) y al ponderado por cf_cvg, k = 2 a 15; requiere `datos/resultados/viirs_cfcvg_2023.csv` | `etapa16_tablas.xlsx` |
 
 ```bash
 pip install -r requirements.txt
@@ -94,9 +95,17 @@ python extraccion_gee_2023.py completo --variables construido --confirmar --proy
 python extraccion_gee_2023.py estado --esperar --proyecto TU_PROYECTO
 python extraccion_gee_2023.py descargar --escala-s2 10 --proyecto TU_PROYECTO
 python extraccion_altitud_srtm.py completo --confirmar --proyecto TU_PROYECTO
-python extraccion_viirs_cfcvg.py completo --confirmar --proyecto TU_PROYECTO   # robustez (Etapa 16)
+python extraccion_viirs_cfcvg.py completo --confirmar --proyecto TU_PROYECTO   # variable principal de VIIRS
 python extraccion_viirs_cfcvg.py descargar --proyecto TU_PROYECTO
 ```
+
+La variable principal de luminosidad nocturna no sale de `extraccion_gee_2023.py` (que promedia sin enmascarar `cf_cvg` y se conserva sin cambios), sino de `extraccion_viirs_cfcvg.py` más la preparación:
+
+```bash
+python preparacion/viirs_principal_cfcvg.py datos/resultados/base_analisis_343.csv datos/resultados/viirs_cfcvg_2023.csv datos/resultados/base_analisis_343.csv
+```
+
+(se aplica una sola vez; la base del repositorio ya la tiene aplicada y guarda la variable anterior en `viirs_media_anual_sin_mascara`).
 
 Los cálculos se hacen en Earth Engine con tareas por lotes que guardan tablas en los assets del proyecto; `descargar` las une y escribe `salidas/`. `procedencia.json` registra colecciones, filtros, escalas, versión de la librería y tareas de cada corrida.
 

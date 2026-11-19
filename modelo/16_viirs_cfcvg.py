@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-16_viirs_cfcvg.py  -  Cálculo complementario: VIIRS sin los píxeles sin cobertura despejada (cf_cvg = 0)
+16_viirs_cfcvg.py  -  Cálculo complementario: VIIRS con y sin los píxeles sin cobertura despejada (cf_cvg = 0)
 
 Uso:
     python 16_viirs_cfcvg.py <base_analisis_343.csv> <centroides_municipios.csv>
@@ -8,19 +8,22 @@ Uso:
 
 <viirs_cfcvg_2023.csv> sale de extraccion/extraccion_viirs_cfcvg.py (comando descargar).
 
-Pregunta: en la extracción original, los píxeles con cf_cvg = 0 de un mes entraron con avg_rad = 0 en la
-media municipal de ese mes. ¿Cambia el modelo si la media anual se calcula solo con píxeles observados?
+Desde el 19/11/2026 la variable principal es la media anual calculada solo con píxeles observados
+(cf_cvg > 0; preparacion/viirs_principal_cfcvg.py). En la extracción original, los píxeles con cf_cvg = 0
+de un mes entraban con avg_rad = 0 en la media municipal de ese mes. Esta etapa compara el modelo principal
+con la variable anterior (sin máscara) y con la versión ponderada por cf_cvg.
 
 Pasos:
-    0. Control: viirs_media_anual_orig (reextraída sin máscara) debe reproducir viirs_media_anual de la base.
-       Si no la reproduce, la comparación no es válida y el script se detiene.
-    1. Descriptivos del cambio: diferencia relativa, municipios con meses sin ningún píxel observado,
-       correlación de los logaritmos.
+    0. Control: viirs_media_anual de la base = viirs_media_anual_cf del CSV, y viirs_media_anual_sin_mascara
+       de la base = viirs_media_anual_orig del CSV. Si no, el script se detiene.
+    1. Descriptivos del cambio (con máscara frente a sin máscara): diferencia relativa, municipios con meses
+       sin ningún píxel observado, correlación de los logaritmos.
     2. SEM (GM_Error_Het, k-NN estandarizada por filas, k = 2 a 15; principal k = 5):
-         A. Modelo principal (ln VIIRS original)
-         B. ln VIIRS con máscara cf_cvg > 0 (media de las medias mensuales; misma construcción que A)
+         A. Modelo principal (ln VIIRS con máscara cf_cvg > 0, la columna de la base)
+         B. ln VIIRS sin máscara (variable anterior, viirs_media_anual_sin_mascara)
          C. ln VIIRS ponderada por cf_cvg en cada píxel
        AIC por ML_Error contando λ.
+    (Antes del 19/11/2026, A era la variable sin máscara y B la con máscara.)
 
 Salida: etapa16_tablas.xlsx
 """
@@ -37,7 +40,7 @@ warnings.filterwarnings("ignore")
 base_csv, cent_csv, cf_csv, out = sys.argv[1:5]
 out = out.rstrip("/")
 K_RANGO, K_PRINCIPAL = range(2, 16), 5
-TOL_REPRODUCCION = 1e-3   # diferencia relativa máxima admitida entre la reextracción sin máscara y la base
+TOL_REPRODUCCION = 1e-3   # diferencia relativa máxima admitida entre el CSV reextraído y la base
 
 df = pd.read_csv(base_csv, dtype={"codigo_ine": str})
 cent = pd.read_csv(cent_csv, dtype={"codigo_ine": str})
@@ -49,30 +52,33 @@ df = (df.merge(cent[["codigo_ine", "x_aeqd_m", "y_aeqd_m"]], on="codigo_ine", ho
 assert len(df) == 343 and df[CF_COLS[:3]].notna().all().all(), "Faltan municipios en la reextracción"
 
 # ------------------------------------------------------------------ 0. control de reproducción
-rel_orig = (df.viirs_media_anual_orig / df.viirs_media_anual - 1).abs()
-control = pd.DataFrame([{"Control": "Máx. |diferencia relativa| reextracción sin máscara vs. base", "Valor": rel_orig.max()},
-                        {"Control": "Municipios con diferencia > tolerancia", "Valor": int((rel_orig > TOL_REPRODUCCION).sum())},
+assert "viirs_media_anual_sin_mascara" in df, "La base no tiene viirs_media_anual_sin_mascara (preparacion/viirs_principal_cfcvg.py)"
+rel_cf = (df.viirs_media_anual_cf / df.viirs_media_anual - 1).abs()
+rel_orig = (df.viirs_media_anual_orig / df.viirs_media_anual_sin_mascara - 1).abs()
+control = pd.DataFrame([{"Control": "Máx. |diferencia relativa| viirs_media_anual (base) vs. viirs_media_anual_cf (CSV)", "Valor": rel_cf.max()},
+                        {"Control": "Máx. |diferencia relativa| viirs_media_anual_sin_mascara (base) vs. viirs_media_anual_orig (CSV)", "Valor": rel_orig.max()},
+                        {"Control": "Municipios con diferencia > tolerancia", "Valor": int(((rel_cf > TOL_REPRODUCCION) | (rel_orig > TOL_REPRODUCCION)).sum())},
                         {"Control": "Tolerancia", "Valor": TOL_REPRODUCCION}])
 print(control.to_string(index=False))
-if rel_orig.max() > TOL_REPRODUCCION:
-    sys.exit("La reextracción sin máscara no reproduce viirs_media_anual de la base. Revisa geometría, escala "
-             "y proyección antes de comparar; no se estimó ningún modelo.")
+if max(rel_cf.max(), rel_orig.max()) > TOL_REPRODUCCION:
+    sys.exit("La base no coincide con viirs_cfcvg_2023.csv. Revisa la preparación antes de comparar; "
+             "no se estimó ningún modelo.")
 
 # ------------------------------------------------------------------ 1. descriptivos del cambio
 assert (df.viirs_media_anual_cf > 0).all() and (df.viirs_pix_media_pond_cf > 0).all(), "Hay valores ≤ 0; no se puede usar ln"
-df["ln_viirs"] = np.log(df.viirs_media_anual)
-df["ln_viirs_cf"] = np.log(df.viirs_media_anual_cf)
+df["ln_viirs"] = np.log(df.viirs_media_anual)                       # principal: con máscara cf_cvg > 0
+df["ln_viirs_sin"] = np.log(df.viirs_media_anual_sin_mascara)        # variable anterior, sin máscara
 df["ln_viirs_pond"] = np.log(df.viirs_pix_media_pond_cf)
 df["ln_wc"] = np.log(df.wc_pct)
-df["cambio_pct"] = (df.viirs_media_anual_cf / df.viirs_media_anual - 1) * 100
+df["cambio_pct"] = (df.viirs_media_anual / df.viirs_media_anual_sin_mascara - 1) * 100   # con máscara frente a sin máscara
 frac = [c for c in df.columns if c.startswith("viirs_frac_valida_m")]
 df["frac_valida_min"] = df[frac].min(axis=1) if frac else np.nan
 df["meses_frac_menor_90"] = (df[frac] < 0.9).sum(axis=1) if frac else np.nan
 
 desc = pd.DataFrame([
-    {"Estadístico": "Correlación de Pearson ln VIIRS original – ln VIIRS cf_cvg > 0", "Valor": df[["ln_viirs", "ln_viirs_cf"]].corr().iloc[0, 1]},
-    {"Estadístico": "Correlación de Spearman VIIRS original – VIIRS cf_cvg > 0", "Valor": stats.spearmanr(df.viirs_media_anual, df.viirs_media_anual_cf)[0]},
-    {"Estadístico": "Correlación de Pearson ln VIIRS original – ln VIIRS ponderada por cf_cvg", "Valor": df[["ln_viirs", "ln_viirs_pond"]].corr().iloc[0, 1]},
+    {"Estadístico": "Correlación de Pearson ln VIIRS sin máscara – ln VIIRS cf_cvg > 0 (principal)", "Valor": df[["ln_viirs_sin", "ln_viirs"]].corr().iloc[0, 1]},
+    {"Estadístico": "Correlación de Spearman VIIRS sin máscara – VIIRS cf_cvg > 0 (principal)", "Valor": stats.spearmanr(df.viirs_media_anual_sin_mascara, df.viirs_media_anual)[0]},
+    {"Estadístico": "Correlación de Pearson ln VIIRS cf_cvg > 0 (principal) – ln VIIRS ponderada por cf_cvg", "Valor": df[["ln_viirs", "ln_viirs_pond"]].corr().iloc[0, 1]},
     {"Estadístico": "Cambio relativo mediano (%)", "Valor": df.cambio_pct.median()},
     {"Estadístico": "Cambio relativo máximo (%)", "Valor": df.cambio_pct.max()},
     {"Estadístico": "Cambio relativo mínimo (%)", "Valor": df.cambio_pct.min()},
@@ -85,16 +91,16 @@ dep = df.groupby("Departamento").agg(municipios=("codigo_ine", "size"), cambio_m
                                    cambio_max_pct=("cambio_pct", "max"),
                                    con_meses_parciales=("meses_frac_menor_90", lambda s: int((s > 0).sum()))).reset_index()
 top = (df.sort_values("cambio_pct", ascending=False)
-         [["codigo_ine", "Departamento", "Municipio/TIOC", "viirs_media_anual", "viirs_media_anual_cf", "cambio_pct",
+         [["codigo_ine", "Departamento", "Municipio/TIOC", "viirs_media_anual_sin_mascara", "viirs_media_anual", "cambio_pct",
            "viirs_meses_sin_cobertura", "meses_frac_menor_90", "frac_valida_min"]].head(25))
 
 # ------------------------------------------------------------------ 2. SEM
-NOM = {"const": "Constante", "ln_viirs": "ln VIIRS (media anual, original)", "ln_viirs_cf": "ln VIIRS (cf_cvg > 0)",
+NOM = {"const": "Constante", "ln_viirs": "ln VIIRS (media anual, cf_cvg > 0; principal)", "ln_viirs_sin": "ln VIIRS (sin máscara; anterior)",
        "ln_viirs_pond": "ln VIIRS (ponderada por cf_cvg)", "ndvi": "NDVI", "mndwi": "MNDWI",
        "TO": "Tasa de ocupación", "ln_wc": "ln cobertura construida (WorldCover)"}
 RESTO = ["ndvi", "mndwi", "TO", "ln_wc"]
 ESPEC = {"A. Modelo principal": ["ln_viirs"] + RESTO,
-         "B. VIIRS con máscara cf_cvg > 0": ["ln_viirs_cf"] + RESTO,
+         "B. VIIRS sin máscara (anterior)": ["ln_viirs_sin"] + RESTO,
          "C. VIIRS ponderada por cf_cvg": ["ln_viirs_pond"] + RESTO}
 y = df[["NBI"]].to_numpy()
 coords = df[["x_aeqd_m", "y_aeqd_m"]].to_numpy()

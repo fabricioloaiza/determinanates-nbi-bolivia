@@ -63,14 +63,14 @@ lv = df.ln_viirs
 dev2 = ((lv - lv.mean()) ** 2).sort_values(ascending=False)
 rho, p = stats.spearmanr(lv[bajo], df.NBI[bajo])
 T = "VIIRS concentrado en el fondo del sensor"
-cifra(1, T, "Municipios con VIIRS media anual < 0,35 nW/cm²/sr", int(bajo.sum()), 205, 0, "conteo")
-cifra(1, T, "DE de ln VIIRS en ese grupo", lv[bajo].std(), 0.098, 3, "desviación estándar muestral")
-cifra(1, T, "DE de ln VIIRS en los 343", lv.std(), 0.728, 3, "desviación estándar muestral")
+cifra(1, T, "Municipios con VIIRS media anual < 0,35 nW/cm²/sr", int(bajo.sum()), 193, 0, "conteo")  # antes 205 (VIIRS sin máscara)
+cifra(1, T, "DE de ln VIIRS en ese grupo", lv[bajo].std(), 0.069, 3, "desviación estándar muestral")  # antes 0,098 (VIIRS sin máscara)
+cifra(1, T, "DE de ln VIIRS en los 343", lv.std(), 0.721, 3, "desviación estándar muestral")  # antes 0,728 (VIIRS sin máscara)
 cifra(1, T, "% de la suma de cuadrados de ln VIIRS que aportan los 20 municipios más extremos",
-      100 * dev2.head(20).sum() / dev2.sum(), 74.9, 1, "Σ(x − media)² de los 20 mayores / Σ total")
-cifra(1, T, "Ídem, 10 municipios más extremos", 100 * dev2.head(10).sum() / dev2.sum(), 56.5, 1, "")
-cifra(1, T, "Spearman ln VIIRS–NBI dentro del grupo < 0,35", rho, -0.18, 2, "")
-cifra(1, T, "p de esa correlación", p, 0.009, 3, "")
+      100 * dev2.head(20).sum() / dev2.sum(), 75.4, 1, "Σ(x − media)² de los 20 mayores / Σ total")  # antes 74,9 (VIIRS sin máscara)
+cifra(1, T, "Ídem, 10 municipios más extremos", 100 * dev2.head(10).sum() / dev2.sum(), 57.0, 1, "")  # antes 56,5 (VIIRS sin máscara)
+cifra(1, T, "Spearman ln VIIRS–NBI dentro del grupo < 0,35", rho, -0.25, 2, "")  # antes -0,18 (VIIRS sin máscara)
+cifra(1, T, "p de esa correlación", p, 0.001, 3, "")  # antes 0,009 (VIIRS sin máscara)
 
 # ------------------------------------------------------------------ Etapa 1: asinh del VIIRS enmascarado según escala
 T = "asinh(VIIRS enmascarado) según la escala"
@@ -131,13 +131,13 @@ y = df[["NBI"]].to_numpy()
 ols = spreg.OLS(y, df[XV].to_numpy())
 Xs = df[XV].to_numpy()
 Xs = (Xs - Xs.mean(0)) / Xs.std(0)
-cifra(3, T, "Número de condición de spreg (con constante)", condition_index(ols), 45.0, 1, "spreg, columnas normalizadas")
+cifra(3, T, "Número de condición de spreg (con constante)", condition_index(ols), 44.5, 1, "spreg, columnas normalizadas")  # antes 45,0 (VIIRS sin máscara)
 cifra(3, T, "Número de condición con variables centradas", np.linalg.cond(Xs), 3.5, 1,
       "sin constante, variables centradas y escaladas")
 aj = ols.predy.ravel()
 c3 = df.loc[(aj < 0) | (aj > 100), ["codigo_ine", "Departamento", NOM, "NBI"]].assign(**{"NBI ajustado MCO": aj[(aj < 0) | (aj > 100)]})
 for _, r in c3.iterrows():
-    nota = {"Colcapirhua": -3.6, "Oruro": -1.1}.get(r[NOM])
+    nota = {"Colcapirhua": -3.2, "Oruro": -0.8}.get(r[NOM])  # antes -3,6 y -1,1 (VIIRS sin máscara)
     cifra(3, T, f"NBI ajustado por MCO, {r[NOM]}", r["NBI ajustado MCO"], nota, 1, "valor ajustado fuera de 0–100")
 
 # ------------------------------------------------------------------ Etapa 5: altitud
@@ -155,8 +155,8 @@ c2 = pd.DataFrame({"Modelo principal": vifs(XV), "R7a (+ altitud media)": vifs(X
                    "R7b (+ % del área ≥ 3000 m)": vifs(XV + ["pct_sobre_3000"])}).round(3)
 cifra(5, T, "VIF de NDVI, modelo principal", c2.loc["ndvi", "Modelo principal"], 2.5, 1,
       "estado_modelo.md decía 2,5: error del registro (corregido el 16/11/2026); el valor correcto es el de T13")
-cifra(5, T, "VIF de NDVI con altitud media (R7a)", c2.loc["ndvi", "R7a (+ altitud media)"], 5.72, 2, "")
-cifra(5, T, "VIF de la altitud media (R7a)", c2.loc["elev_media_km", "R7a (+ altitud media)"], 6.66, 2, "")
+cifra(5, T, "VIF de NDVI con altitud media (R7a)", c2.loc["ndvi", "R7a (+ altitud media)"], 5.73, 2, "")  # antes 5,72 (VIIRS sin máscara)
+cifra(5, T, "VIF de la altitud media (R7a)", c2.loc["elev_media_km", "R7a (+ altitud media)"], 6.65, 2, "")  # antes 6,66 (VIIRS sin máscara)
 cifra(5, T, "VIF de NDVI con % ≥ 3000 m (R7b)", c2.loc["ndvi", "R7b (+ % del área ≥ 3000 m)"], None, 2, "")
 w5 = KNN.from_array(xy, k=5)
 w5.transform = "r"
@@ -164,16 +164,16 @@ el_alto = df.codigo_ine == "020105"
 for fija in (4000, 3900):
     e = df.elev_media_km.where(~el_alto, fija / 1000)
     m = spreg.GM_Error_Het(y, np.column_stack([df[XV].to_numpy(), e]), w5)
-    cifra(5, T, f"NDVI en R7a con El Alto fijado en {fija} m", m.betas[2, 0], {4000: -25.32, 3900: -25.40}[fija], 2,
+    cifra(5, T, f"NDVI en R7a con El Alto fijado en {fija} m", m.betas[2, 0], {4000: -25.24, 3900: -25.33}[fija], 2,  # antes -25,32 y -25,40 (VIIRS sin máscara)
           f"z = {m.z_stat[2][0]:.2f}; chequeo del dato de El Alto (4216,6 m)")
 dentro = stats.spearmanr(df.viirs_anual_masked[bajo], df.NBI[bajo])
-cifra(5, "VIIRS enmascarado", "Spearman VIIRS enmascarado–NBI dentro del grupo < 0,35", dentro[0], -0.031, 3,
+cifra(5, "VIIRS enmascarado", "Spearman VIIRS enmascarado–NBI dentro del grupo < 0,35", dentro[0], -0.062, 3,  # antes -0,031 (VIIRS sin máscara)
       f"p = {dentro[1]:.3f}")
 
 # ------------------------------------------------------------------ Etapa 6: TO
 T = "Tasa de Ocupación (discusión de la hipótesis 5)"
 cifra(6, T, "Pearson TO–ln cobertura construida", df.TO.corr(df.ln_wc), -0.08, 2, "")
-cifra(6, T, "Pearson TO–ln VIIRS", df.TO.corr(df.ln_viirs), -0.36, 2, "")
+cifra(6, T, "Pearson TO–ln VIIRS", df.TO.corr(df.ln_viirs), -0.35, 2, "")  # antes -0,36 (VIIRS sin máscara)
 q = pd.qcut(df.ln_wc, 4, labels=["Q1 (menos construido)", "Q2", "Q3", "Q4 (más construido)"])
 c4 = df.groupby(q, observed=True).agg(Municipios=("TO", "size"), **{"TO media": ("TO", "mean"),
                                                                      "NBI medio": ("NBI", "mean")}).reset_index()

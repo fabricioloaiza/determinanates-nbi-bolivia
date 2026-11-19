@@ -33,7 +33,8 @@ def check(nombre, condicion, detalle=""):
 # ---------- 1. Estructura y claves ----------
 print("== 1. Estructura ==")
 check("343 filas", len(df) == 343, f"(n={len(df)})")
-check("21 columnas", df.shape[1] == 21, f"(cols={df.shape[1]})")
+# antes 21 (VIIRS sin máscara); se agrega viirs_media_anual_sin_mascara
+check("22 columnas", df.shape[1] == 22, f"(cols={df.shape[1]})")
 check("codigo_ine único y de 6 dígitos",
       df.codigo_ine.is_unique and df.codigo_ine.str.fullmatch(r"\d{6}").all())
 num = df.drop(columns=["codigo_ine", "Departamento", "Municipio/TIOC"])
@@ -52,9 +53,16 @@ a = df.wc_valido_m2 / (df.area_km2 * 1e6)
 check("área válida WC ≈ área del municipio", np.allclose(a, 1, atol=1e-3),
       f"(rango {a.min():.5f}–{a.max():.5f})")
 check("área válida DW ≤ área válida WC", (df.dw_valido_m2 <= df.wc_valido_m2 * (1 + 1e-12)).all())
-check("VIIRS: media anual ≤ máx. mensual zonal ≤ máx. anual por píxel",
-      ((df.viirs_media_anual <= df.viirs_max_mensual_zonal + 1e-12)
-       & (df.viirs_max_mensual_zonal <= df.viirs_avg_rad_max + 1e-12)).all())
+# Antes (VIIRS sin máscara): una sola comprobación «media anual ≤ máx. mensual zonal ≤ máx. anual por píxel».
+# Con la máscara cf_cvg > 0 (19/11/2026) la segunda desigualdad ya no tiene por qué cumplirse: el máximo
+# mensual zonal promedia solo los píxeles observados de cada mes y viirs_avg_rad_max promedia todos los
+# píxeles sin máscara. Se comprueba la cadena con la variable sin máscara y se informa la otra.
+check("VIIRS: media anual ≤ máx. mensual zonal",
+      (df.viirs_media_anual <= df.viirs_max_mensual_zonal + 1e-12).all())
+check("VIIRS sin máscara: media anual ≤ máx. anual por píxel",
+      (df.viirs_media_anual_sin_mascara <= df.viirs_avg_rad_max + 1e-12).all())
+_sup = df.loc[df.viirs_max_mensual_zonal > df.viirs_avg_rad_max + 1e-12, "Municipio/TIOC"].tolist()
+print(f"[INFO] máx. mensual zonal con máscara > máx. anual por píxel sin máscara en {len(_sup)} municipios: {_sup}")
 check("NBI y TO entre 0 y 100", df.NBI.between(0, 100).all() and df.TO.between(0, 100).all())
 check("NDVI y MNDWI entre -1 y 1", df.ndvi.between(-1, 1).all() and df.mndwi.between(-1, 1).all())
 
@@ -82,7 +90,8 @@ check("dw_pct media 1,97; rango 0,005–74,3",
       cerca(df.dw_pct.mean(), 1.97, 0.005) and cerca(df.dw_pct.min(), 0.005, 5e-4)
       and cerca(df.dw_pct.max(), 74.3, 0.05),
       f"-> {df.dw_pct.mean():.4f}; {df.dw_pct.min():.5f}–{df.dw_pct.max():.2f}")
-check("viirs_media_anual mínimo 0,19", cerca(df.viirs_media_anual.min(), 0.19, 0.005),
+# antes 0,19 (VIIRS sin máscara)
+check("viirs_media_anual mínimo 0,2454", cerca(df.viirs_media_anual.min(), 0.2454, 0.0005),
       f"-> {df.viirs_media_anual.min():.4f}")
 n_bajo = int((df.viirs_anual_masked < 0.05).sum())
 ceros = sorted(df.loc[df.viirs_anual_masked == 0, "Municipio/TIOC"])
@@ -96,10 +105,12 @@ check("MODIS: 112 municipios con 0 % urbano", int((df.modis_auo == 0).sum()) == 
       f"-> {int((df.modis_auo == 0).sum())}")
 check("Spearman(viirs_avg_rad_max, NDVI) ≈ +0,30", cerca(sp(df.viirs_avg_rad_max, df.ndvi), 0.295, 0.01),
       f"-> {sp(df.viirs_avg_rad_max, df.ndvi):.4f}")
-check("Spearman(viirs_media_anual, NDVI) ≈ -0,05", cerca(sp(df.viirs_media_anual, df.ndvi), -0.05, 0.005),
+# antes -0,05 (VIIRS sin máscara)
+check("Spearman(viirs_media_anual, NDVI) ≈ 0,0184", cerca(sp(df.viirs_media_anual, df.ndvi), 0.0184, 0.0005),
       f"-> {sp(df.viirs_media_anual, df.ndvi):.4f}")
 check("Spearman(WC, DW) = 0,92", cerca(sp(df.wc_pct, df.dw_pct), 0.92, 0.005), f"-> {sp(df.wc_pct, df.dw_pct):.4f}")
-check("Spearman(log VIIRS, log WC) = 0,77", cerca(sp(df.viirs_media_anual, df.wc_pct), 0.77, 0.005),
+# antes 0,77 (VIIRS sin máscara)
+check("Spearman(log VIIRS, log WC) = 0,7785", cerca(sp(df.viirs_media_anual, df.wc_pct), 0.7785, 0.0005),
       f"-> {sp(df.viirs_media_anual, df.wc_pct):.4f}")
 check("asimetría WC: 7,98 en nivel y 0,17 en log",
       cerca(stats.skew(df.wc_pct, bias=False), 7.98, 0.05) and cerca(stats.skew(np.log(df.wc_pct), bias=False), 0.17, 0.05)
@@ -123,17 +134,21 @@ def mco(construido):
 
 
 m_log, m_niv, m_dw = mco(np.log(df.wc_pct)), mco(df.wc_pct), mco(np.log(df.dw_pct))
-check("MCO de referencia: log WC = -6,51 (t -8,6)",
-      cerca(m_log.params["construido"], -6.51, 0.01) and cerca(m_log.tvalues["construido"], -8.6, 0.05),
+# antes -6,51 (t -8,6) (VIIRS sin máscara)
+check("MCO de referencia: log WC = -6,57 (t -8,79)",
+      cerca(m_log.params["construido"], -6.567, 0.01) and cerca(m_log.tvalues["construido"], -8.79, 0.05),
       f"-> {m_log.params['construido']:.3f} (t {m_log.tvalues['construido']:.2f})")
-check("MCO de referencia: log VIIRS = -0,56 (t -0,34)",
-      cerca(m_log.params["log_viirs"], -0.56, 0.01) and cerca(m_log.tvalues["log_viirs"], -0.34, 0.01),
+# antes -0,56 (t -0,34) (VIIRS sin máscara)
+check("MCO de referencia: log VIIRS = -0,38 (t -0,24)",
+      cerca(m_log.params["log_viirs"], -0.380, 0.01) and cerca(m_log.tvalues["log_viirs"], -0.24, 0.01),
       f"-> {m_log.params['log_viirs']:.3f} (t {m_log.tvalues['log_viirs']:.2f})")
-check("MCO con WC en nivel: +1,49 (t 6,3)",
-      cerca(m_niv.params["construido"], 1.49, 0.01) and cerca(m_niv.tvalues["construido"], 6.3, 0.05),
+# antes +1,49 (t 6,3) (VIIRS sin máscara)
+check("MCO con WC en nivel: +1,47 (t 6,24)",
+      cerca(m_niv.params["construido"], 1.473, 0.01) and cerca(m_niv.tvalues["construido"], 6.24, 0.05),
       f"-> {m_niv.params['construido']:.3f} (t {m_niv.tvalues['construido']:.2f})")
-check("MCO con log DW: -5,45 (t -6,9)",
-      cerca(m_dw.params["construido"], -5.45, 0.01) and cerca(m_dw.tvalues["construido"], -6.9, 0.05),
+# antes -5,45 (t -6,9) (VIIRS sin máscara)
+check("MCO con log DW: -5,57 (t -7,00)",
+      cerca(m_dw.params["construido"], -5.565, 0.01) and cerca(m_dw.tvalues["construido"], -7.00, 0.05),
       f"-> {m_dw.params['construido']:.3f} (t {m_dw.tvalues['construido']:.2f})")
 cook = m_log.get_influence().cooks_distance[0]
 i_max = int(np.argmax(cook))
