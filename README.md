@@ -68,6 +68,7 @@ NBI = β₀ + β₁ ln VIIRS + β₂ NDVI + β₃ MNDWI + β₄ TO + β₅ ln Wo
 | `12_lisa_k5.py` | LISA con la matriz del modelo final (k = 5) y comparación con k = 6 | `etapa12_tablas.xlsx`, `fig_lisa_fdr_k5.png` |
 | `13_hausman_espacial.py` | Prueba de Hausman espacial (Pace y LeSage, 2008), MCO frente a SEM por ML, k = 2 a 15 | `etapa13_tablas.xlsx` |
 | `14_sdem.py` | Modelo Durbin espacial del error (SDEM): efectos directos, indirectos y totales, k = 2 a 15 | `etapa14_tablas.xlsx` |
+| `15_densidad.py` | Densidad de población del censo en lugar de la cobertura construida y junto a ella, k = 2 a 15 | `etapa15_tablas.xlsx` |
 
 ```bash
 pip install -r requirements.txt
