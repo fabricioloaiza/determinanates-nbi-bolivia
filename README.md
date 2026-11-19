@@ -29,6 +29,7 @@ Las decisiones y las cifras que las respaldan están en [`docs/estado_extraccion
 extraccion/        Scripts de Earth Engine y sus insumos (se ejecutan desde esta carpeta)
   extraccion_gee_2023.py          VIIRS, Sentinel-2, MODIS y cobertura construida
   extraccion_altitud_srtm.py      Altitud SRTM (reutiliza funciones del anterior)
+  extraccion_viirs_cfcvg.py       VIIRS sin píxeles con cf_cvg = 0 (robustez; reutiliza funciones del primero)
   municipios_bolivia_2024_detalle_shp.zip   Límites municipales (ver licencia abajo)
   tabla_municipios_ine.csv        Unión codigo_ine ↔ nombres del INE, con NBI 2024
 preparacion/       Unión con el INE, derivados espaciales y selección de variables
@@ -69,6 +70,7 @@ NBI = β₀ + β₁ ln VIIRS + β₂ NDVI + β₃ MNDWI + β₄ TO + β₅ ln Wo
 | `13_hausman_espacial.py` | Prueba de Hausman espacial (Pace y LeSage, 2008), MCO frente a SEM por ML, k = 2 a 15 | `etapa13_tablas.xlsx` |
 | `14_sdem.py` | Modelo Durbin espacial del error (SDEM): efectos directos, indirectos y totales, k = 2 a 15 | `etapa14_tablas.xlsx` |
 | `15_densidad.py` | Densidad de población del censo en lugar de la cobertura construida y junto a ella, k = 2 a 15 | `etapa15_tablas.xlsx` |
+| `16_viirs_cfcvg.py` | VIIRS calculado solo con píxeles observados (cf_cvg > 0) frente al original, k = 2 a 15; requiere `datos/resultados/viirs_cfcvg_2023.csv` | `etapa16_tablas.xlsx` |
 
 ```bash
 pip install -r requirements.txt
@@ -92,6 +94,8 @@ python extraccion_gee_2023.py completo --variables construido --confirmar --proy
 python extraccion_gee_2023.py estado --esperar --proyecto TU_PROYECTO
 python extraccion_gee_2023.py descargar --escala-s2 10 --proyecto TU_PROYECTO
 python extraccion_altitud_srtm.py completo --confirmar --proyecto TU_PROYECTO
+python extraccion_viirs_cfcvg.py completo --confirmar --proyecto TU_PROYECTO   # robustez (Etapa 16)
+python extraccion_viirs_cfcvg.py descargar --proyecto TU_PROYECTO
 ```
 
 Los cálculos se hacen en Earth Engine con tareas por lotes que guardan tablas en los assets del proyecto; `descargar` las une y escribe `salidas/`. `procedencia.json` registra colecciones, filtros, escalas, versión de la librería y tareas de cada corrida.

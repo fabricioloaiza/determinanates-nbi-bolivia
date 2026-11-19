@@ -26,3 +26,8 @@ python modelo/12_lisa_k5.py "$BASE" "$CENT" "$GEO" "$OUT" --etapa2 "$OUT/etapa2_
 python modelo/13_hausman_espacial.py "$BASE" "$CENT" "$OUT"
 python modelo/14_sdem.py "$BASE" "$CENT" "$OUT"
 python modelo/15_densidad.py "$BASE" "$CENT" "$OUT"
+if [ -f $R/viirs_cfcvg_2023.csv ]; then
+    python modelo/16_viirs_cfcvg.py "$BASE" "$CENT" $R/viirs_cfcvg_2023.csv "$OUT"
+else
+    echo "Etapa 16 omitida: falta $R/viirs_cfcvg_2023.csv (ver extraccion/extraccion_viirs_cfcvg.py)"
+fi
