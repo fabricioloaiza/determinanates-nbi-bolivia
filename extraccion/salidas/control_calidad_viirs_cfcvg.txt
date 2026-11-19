@@ -1,0 +1,7 @@
+
+viirs_cfcvg_2023: 343 filas, 343 códigos, 0 duplicados
+  viirs_media_anual_orig: nulos=0 min=0.19307 media=0.83277 max=28.292 ceros=0 negativos=0
+  viirs_media_anual_cf: nulos=0 min=0.24538 media=0.84455 max=28.81 ceros=0 negativos=0
+  viirs_pix_media_valida: nulos=0 min=0.23465 media=0.84548 max=29.294 ceros=0 negativos=0
+  viirs_pix_media_pond_cf: nulos=0 min=0.2145 media=0.84469 max=30.529 ceros=0 negativos=0
+  viirs_meses_sin_cobertura: nulos=0 min=0 media=0.0029155 max=1 ceros=342 negativos=0
