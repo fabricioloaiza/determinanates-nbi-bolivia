@@ -21,3 +21,4 @@ python modelo/08_cifras_complementarias.py "$BASE" "$CENT" "$REINA" $R/altitud_s
     $R/asalarizacion_censo2024.csv "$OUT" --etapa2 "$OUT/etapa2_tablas.xlsx"
 python modelo/09_supuestos_distribucion.py "$BASE" "$CENT" "$OUT"
 python modelo/10_modelo_solo_satelital.py "$BASE" "$CENT" "$OUT"
+python modelo/11_sem_gmm_homocedastico.py "$BASE" "$CENT" "$OUT"

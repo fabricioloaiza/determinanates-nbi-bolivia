@@ -64,6 +64,7 @@ NBI = β₀ + β₁ ln VIIRS + β₂ NDVI + β₃ MNDWI + β₄ TO + β₅ ln Wo
 | `08_cifras_complementarias.py` | Cifras citadas fuera de las tablas | `cifras_complementarias.xlsx` |
 | `09_supuestos_distribucion.py` | Normalidad de residuos y NBI en logit | `supuestos_distribucion.xlsx` |
 | `10_modelo_solo_satelital.py` | SEM solo con variables satelitales (sin la TO) | `etapa10_tablas.xlsx` |
+| `11_sem_gmm_homocedastico.py` | SEM con GMM homocedástico frente al principal, k = 2 a 15 | `etapa11_tablas.xlsx` |
 
 ```bash
 pip install -r requirements.txt
