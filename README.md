@@ -66,6 +66,7 @@ NBI = β₀ + β₁ ln VIIRS + β₂ NDVI + β₃ MNDWI + β₄ TO + β₅ ln Wo
 | `10_modelo_solo_satelital.py` | SEM solo con variables satelitales (sin la TO) | `etapa10_tablas.xlsx` |
 | `11_sem_gmm_homocedastico.py` | SEM con GMM homocedástico frente al principal, k = 2 a 15 | `etapa11_tablas.xlsx` |
 | `12_lisa_k5.py` | LISA con la matriz del modelo final (k = 5) y comparación con k = 6 | `etapa12_tablas.xlsx`, `fig_lisa_fdr_k5.png` |
+| `13_hausman_espacial.py` | Prueba de Hausman espacial (Pace y LeSage, 2008), MCO frente a SEM por ML, k = 2 a 15 | `etapa13_tablas.xlsx` |
 
 ```bash
 pip install -r requirements.txt
